@@ -1,0 +1,227 @@
+{% extends 'base.html' %}
+
+{% block title %}My Resumes - AIResumeForge{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <!-- Header with gradient -->
+    <div class="mb-12 animate-fadeIn">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <div>
+                <h1 class="text-5xl lg:text-6xl font-extrabold mb-4 tracking-tight">
+                    <span class="text-gradient-hero">My Resumes</span>
+                </h1>
+                <p class="text-2xl text-gray-300">Manage and analyze your resume collection</p>
+            </div>
+            <a href="{{ url_for('analyze.upload') }}" class="btn btn-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-purple-500/50 transition-all duration-300 hover:brightness-125 border-none mt-6 md:mt-0 py-4 px-8">
+                <i class="fas fa-plus-circle text-xl"></i>
+                <span class="text-lg">Upload New Resume</span>
+            </a>
+        </div>
+    </div>
+    
+    {% if resumes %}
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="stat-card glass-card p-6 rounded-2xl fade-in-delay-1">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="p-4 bg-gradient-to-br from-blue-500/20 to-indigo-500/20 rounded-xl neon-border">
+                        <i class="fas fa-file-alt text-4xl text-blue-400"></i>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-400 uppercase tracking-wider">Total Resumes</p>
+                    <p class="text-4xl font-extrabold text-white">{{ resumes|length }}</p>
+                </div>
+            </div>
+            
+            <div class="stat-card glass-card p-6 rounded-2xl fade-in-delay-2">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="p-4 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-xl neon-glow">
+                        <i class="fas fa-chart-line text-4xl text-purple-400"></i>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-400 uppercase tracking-wider">Total Analyses</p>
+                    <p class="text-4xl font-extrabold text-white">{{ total_analyses }}</p>
+                </div>
+            </div>
+            
+            <div class="stat-card glass-card p-6 rounded-2xl fade-in-delay-3">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="p-4 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-xl" style="border: 2px solid rgba(16, 185, 129, 0.5); box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);">
+                        <i class="fas fa-trophy text-4xl text-emerald-400"></i>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-400 uppercase tracking-wider">Avg ATS Score</p>
+                    <p class="text-4xl font-extrabold text-white">{{ avg_score|int }}<span class="text-2xl text-gray-400">%</span></p>
+                </div>
+            </div>
+            
+            <div class="stat-card glass-card p-6 rounded-2xl fade-in-delay-4">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="p-4 bg-gradient-to-br from-amber-500/20 to-orange-500/20 rounded-xl" style="border: 2px solid rgba(245, 158, 11, 0.5); box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);">
+                        <i class="fas fa-star text-4xl text-amber-400"></i>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-400 uppercase tracking-wider">Primary Resume</p>
+                    <p class="text-2xl font-bold text-white mt-2">{% if primary_resume %}✓ Set{% else %}Not Set{% endif %}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Resume Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for resume in resumes %}
+                <div class="glass-card rounded-3xl overflow-hidden fade-in-delay-{{ (loop.index % 4) + 1 }} transition-transform duration-300">
+                    <!-- Header with vibrant gradient -->
+                    <div class="bg-gradient-to-br {% if loop.index0 % 6 == 0 %}from-blue-600 to-indigo-600{% elif loop.index0 % 6 == 1 %}from-purple-600 to-pink-600{% elif loop.index0 % 6 == 2 %}from-pink-600 to-rose-600{% elif loop.index0 % 6 == 3 %}from-indigo-600 to-purple-600{% elif loop.index0 % 6 == 4 %}from-cyan-600 to-blue-600{% else %}from-emerald-600 to-teal-600{% endif %} p-6 text-white relative">
+                        {% if resume.is_primary %}
+                            <div class="absolute top-3 right-3">
+                                <span class="badge badge-warning badge-lg shadow-lg">
+                                    <i class="fas fa-star mr-1"></i>Primary
+                                </span>
+                            </div>
+                        {% endif %}
+                        <div class="flex items-center mb-4">
+                            <div class="bg-white/20 backdrop-blur-sm p-4 rounded-full mr-4 shadow-lg">
+                                <i class="fas fa-file-{% if loop.index0 % 3 == 0 %}pdf{% elif loop.index0 % 3 == 1 %}alt{% else %}code{% endif %} text-3xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-xl truncate mb-1">{{ resume.title or resume.original_filename }}</h3>
+                                <p class="text-sm opacity-90 flex items-center gap-1">
+                                    <i class="far fa-clock"></i>{{ resume.created_at.strftime('%b %d, %Y') }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-6">
+                        <!-- File Info -->
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="badge badge-lg {% if resume.file_type == 'pdf' %}bg-red-500/20 text-red-300 border-red-500/30{% else %}bg-blue-500/20 text-blue-300 border-blue-500/30{% endif %}">
+                                <i class="fas fa-file-{{ resume.file_type }} mr-1"></i>{{ resume.file_type.upper() }}
+                            </span>
+                            <span class="text-sm text-gray-400">{{ (resume.file_size / 1024)|round(1) }} KB</span>
+                        </div>
+                        
+                        <!-- Description -->
+                        {% if resume.description %}
+                            <p class="text-sm mb-5 line-clamp-2 text-gray-300">{{ resume.description }}</p>
+                        {% endif %}
+                        
+                        <!-- Stats -->
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-5 mb-5">
+                            <div class="flex items-center justify-between">
+                                <div class="text-center">
+                                    <p class="text-3xl font-bold text-purple-400">{{ resume.analyses.count() }}</p>
+                                    <p class="text-xs text-gray-400 mt-1">Analyses</p>
+                                </div>
+                                <div class="h-12 w-px bg-white/20"></div>
+                                <div class="text-center">
+                                    <p class="text-3xl font-bold text-purple-400">
+                                        {% if resume.analyses.count() > 0 %}
+                                            {{ (resume.analyses|sum(attribute='ats_score') / resume.analyses.count())|int }}%
+                                        {% else %}
+                                            --
+                                        {% endif %}
+                                    </p>
+                                    <p class="text-xs text-gray-400 mt-1">Avg Score</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="flex gap-3">
+                            <a href="{{ url_for('analyze.start_analysis', resume_id=resume.id) }}" 
+                               class="flex-1 btn bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white border-none rounded-xl shadow-lg hover:shadow-purple-500/50 transition-all duration-300">
+                                <i class="fas fa-play"></i>
+                                <span class="text-sm">Analyze</span>
+                            </a>
+                            <a href="{{ url_for('dashboard.resume_detail', resume_id=resume.id) }}" 
+                               class="btn bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl hover:border-purple-500/50 transition-all duration-300">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <button onclick="deleteResume({{ resume.id }})" 
+                                    class="btn bg-white/10 hover:bg-red-500/30 text-white border border-white/20 hover:border-red-500/50 rounded-xl transition-all duration-300">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <!-- Empty State -->
+        <div class="glass-card rounded-3xl p-20 text-center animate-fadeIn">
+            <div class="mb-8">
+                <i class="fas fa-file-upload text-9xl text-purple-400 animate-float"></i>
+            </div>
+            <h2 class="text-5xl font-bold mb-6 text-gradient-hero">No Resumes Yet</h2>
+            <p class="text-2xl mb-10 text-gray-300">Upload your first resume to get started with AI-powered analysis!</p>
+            <a href="{{ url_for('analyze.upload') }}" class="btn btn-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-purple-500/50 transition-all duration-300 hover:brightness-125 border-none py-6 px-10">
+                <i class="fas fa-upload text-xl"></i>
+                <span class="text-xl">Upload Your First Resume</span>
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Delete Confirmation Modal -->
+<dialog id="deleteModal" class="modal">
+    <div class="modal-box glass-card border border-white/10">
+        <h3 class="font-bold text-3xl text-gradient-hero mb-4">
+            <i class="fas fa-exclamation-triangle text-red-400 mr-2"></i>Confirm Delete
+        </h3>
+        <p class="text-gray-300 text-lg mb-6">Are you sure you want to delete this resume? This action cannot be undone.</p>
+        <div class="modal-action">
+            <form method="dialog">
+                <button class="btn bg-white/10 hover:bg-white/20 text-white border border-white/20">Cancel</button>
+            </form>
+            <button id="confirmDelete" class="btn bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-500 hover:to-pink-500 text-white border-none shadow-lg hover:shadow-red-500/50">
+                <i class="fas fa-trash mr-2"></i>Delete
+            </button>
+        </div>
+    </div>
+    <form method="dialog" class="modal-backdrop">
+        <button>close</button>
+    </form>
+</dialog>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let deleteResumeId = null;
+    
+    function deleteResume(resumeId) {
+        deleteResumeId = resumeId;
+        document.getElementById('deleteModal').showModal();
+    }
+    
+    document.getElementById('confirmDelete').addEventListener('click', async () => {
+        if (deleteResumeId) {
+            try {
+                const response = await fetch(`/dashboard/resume/${deleteResumeId}/delete`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                
+                if (response.ok) {
+                    location.reload();
+                } else {
+                    alert('Failed to delete resume');
+                }
+            } catch (error) {
+                alert('Error deleting resume');
+            }
+        }
+        document.getElementById('deleteModal').close();
+    });
+</script>
+{% endblock %}

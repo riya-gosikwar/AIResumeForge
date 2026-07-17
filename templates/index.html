@@ -1,0 +1,216 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome to AIResumeForge{% endblock %}
+
+{% block content %}
+<!-- Hero Section - God Tier Dark -->
+<div class="relative min-h-screen overflow-hidden">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-950">
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute top-20 left-20 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+            <div class="absolute top-40 right-20 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+            <div class="absolute bottom-20 left-1/2 w-96 h-96 bg-pink-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+        </div>
+    </div>
+    
+    <!-- Hero Content -->
+    <div class="relative hero min-h-screen">
+        <div class="hero-content text-center max-w-6xl">
+            <div class="animate-fadeIn">
+                <!-- Icon with epic glow -->
+                <div class="relative inline-block mb-12">
+                    <div class="absolute -inset-8 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 rounded-full blur-3xl opacity-60 animate-pulse-glow"></div>
+                    <div class="relative inline-flex items-center justify-center">
+                        <div class="text-9xl font-black text-gradient-hero tracking-tighter">
+                            <span class="inline-block" style="text-shadow: 0 0 30px rgba(168, 85, 247, 0.8), 0 0 60px rgba(236, 72, 153, 0.6);">AI</span><span class="inline-block text-white" style="text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);">Resume</span><span class="inline-block text-gradient-hero" style="text-shadow: 0 0 30px rgba(59, 130, 246, 0.8);">Forge</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h1 class="text-8xl font-extrabold mb-8 leading-tight">
+                    <span class="text-white">Transform Your Resume</span><br>
+                    <span class="text-gradient-hero">With AI Power</span>
+                </h1>
+                <p class="text-3xl mb-12 text-gray-300 font-medium max-w-4xl mx-auto">
+                    Beat ATS systems, optimize for keywords, and land your dream job with cutting-edge artificial intelligence
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex gap-6 justify-center flex-wrap mb-16">
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-lg bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 border-none text-white text-xl px-10 py-5 h-auto shadow-2xl hover:shadow-amber-500/50 transition-all duration-300">
+                        <i class="fas fa-rocket mr-3 text-2xl"></i>Get Started Free
+                    </a>
+                    <a href="{{ url_for('main.features') }}" class="btn btn-lg bg-white/10 border-2 border-white/30 hover:bg-white/20 hover:border-white/50 text-white text-xl px-10 py-5 h-auto backdrop-blur-xl transition-all duration-300">
+                        <i class="fas fa-play mr-3 text-2xl"></i>See Features
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                    <div class="glass-card border border-emerald-500/30 rounded-2xl p-6 hover:border-emerald-500/60 transition-all">
+                        <div class="text-5xl font-extrabold text-emerald-400 mb-2">98%</div>
+                        <div class="text-gray-300 text-lg">Success Rate</div>
+                    </div>
+                    <div class="glass-card border border-blue-500/30 rounded-2xl p-6 hover:border-blue-500/60 transition-all">
+                        <div class="text-5xl font-extrabold text-blue-400 mb-2">50K+</div>
+                        <div class="text-gray-300 text-lg">Resumes Analyzed</div>
+                    </div>
+                    <div class="glass-card border border-purple-500/30 rounded-2xl p-6 hover:border-purple-500/60 transition-all">
+                        <div class="text-5xl font-extrabold text-purple-400 mb-2">4.9★</div>
+                        <div class="text-gray-300 text-lg">User Rating</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <i class="fas fa-chevron-down text-4xl text-white/50"></i>
+    </div>
+</div>
+
+<!-- Features Section - Premium Dark -->
+<div class="relative py-32 bg-gradient-to-b from-slate-950 via-indigo-950 to-purple-950">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-20" data-animation="fade-in" data-delay="0">
+            <h2 class="text-7xl font-extrabold mb-6 text-gradient-hero">Powerful AI Features</h2>
+            <p class="text-2xl text-gray-300 max-w-3xl mx-auto">Transform your career with cutting-edge technology designed for success</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-7xl mx-auto">
+            <!-- Feature 1 - AI ATS Scoring -->
+            <div class="glass-card border border-purple-500/40 rounded-3xl overflow-hidden hover:border-purple-500/80 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/30" data-animation="fade-in" data-delay="100">
+                <div class="bg-gradient-to-br from-purple-950/80 to-indigo-950/80 backdrop-blur-xl p-10">
+                    <div class="relative inline-block mb-8">
+                        <div class="absolute -inset-3 bg-purple-600 rounded-full blur-xl opacity-50 animate-pulse"></div>
+                        <div class="relative bg-gradient-to-br from-purple-600 to-purple-700 p-6 rounded-2xl shadow-lg">
+                            <i class="fas fa-brain text-7xl text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-4">AI ATS Scoring</h3>
+                    <p class="text-gray-300 text-xl leading-relaxed">Advanced algorithm analyzes your resume against job descriptions with precision matching</p>
+                </div>
+            </div>
+            
+            <!-- Feature 2 - Auto Tailoring -->
+            <div class="glass-card border border-pink-500/40 rounded-3xl overflow-hidden hover:border-pink-500/80 transition-all duration-300 hover:shadow-2xl hover:shadow-pink-500/30" data-animation="fade-in" data-delay="200">
+                <div class="bg-gradient-to-br from-pink-950/80 to-purple-950/80 backdrop-blur-xl p-10">
+                    <div class="relative inline-block mb-8">
+                        <div class="absolute -inset-3 bg-pink-600 rounded-full blur-xl opacity-50 animate-pulse"></div>
+                        <div class="relative bg-gradient-to-br from-pink-600 to-pink-700 p-6 rounded-2xl shadow-lg">
+                            <i class="fas fa-magic text-7xl text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-4">Auto Tailoring</h3>
+                    <p class="text-gray-300 text-xl leading-relaxed">AI rewrites your resume to match specific jobs perfectly with keyword optimization</p>
+                </div>
+            </div>
+            
+            <!-- Feature 3 - Cover Letters -->
+            <div class="glass-card border border-blue-500/40 rounded-3xl overflow-hidden hover:border-blue-500/80 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/30" data-animation="fade-in" data-delay="300">
+                <div class="bg-gradient-to-br from-blue-950/80 to-indigo-950/80 backdrop-blur-xl p-10">
+                    <div class="relative inline-block mb-8">
+                        <div class="absolute -inset-3 bg-blue-600 rounded-full blur-xl opacity-50 animate-pulse"></div>
+                        <div class="relative bg-gradient-to-br from-blue-600 to-blue-700 p-6 rounded-2xl shadow-lg">
+                            <i class="fas fa-envelope text-7xl text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-4">Cover Letters</h3>
+                    <p class="text-gray-300 text-xl leading-relaxed">Generate personalized, compelling cover letters in seconds with AI assistance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works Section -->
+<div class="relative py-32 bg-gradient-to-b from-purple-950 via-slate-950 to-indigo-950">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-20" data-animation="fade-in" data-delay="0">
+            <h2 class="text-7xl font-extrabold mb-6 text-gradient-hero">How It Works</h2>
+            <p class="text-2xl text-gray-300 max-w-3xl mx-auto">Get from upload to dream job in three simple steps</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-16 max-w-6xl mx-auto">
+            <!-- Step 1 -->
+            <div class="text-center" data-animation="fade-in" data-delay="100">
+                <div class="relative inline-block mb-8">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-emerald-600 to-green-600 rounded-full blur-2xl opacity-40"></div>
+                    <div class="relative glass-card border border-emerald-500/50 rounded-full w-32 h-32 flex items-center justify-center mx-auto">
+                        <span class="text-7xl font-extrabold text-gradient-hero">1</span>
+                    </div>
+                </div>
+                <h3 class="text-3xl font-bold text-white mb-4">Upload Resume</h3>
+                <p class="text-gray-300 text-xl">Simply drag and drop your resume file or browse to upload</p>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="text-center" data-animation="fade-in" data-delay="200">
+                <div class="relative inline-block mb-8">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full blur-2xl opacity-40"></div>
+                    <div class="relative glass-card border border-purple-500/50 rounded-full w-32 h-32 flex items-center justify-center mx-auto">
+                        <span class="text-7xl font-extrabold text-gradient-hero">2</span>
+                    </div>
+                </div>
+                <h3 class="text-3xl font-bold text-white mb-4">AI Analysis</h3>
+                <p class="text-gray-300 text-xl">Our AI analyzes and scores your resume in real-time</p>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="text-center" data-animation="fade-in" data-delay="300">
+                <div class="relative inline-block mb-8">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full blur-2xl opacity-40"></div>
+                    <div class="relative glass-card border border-blue-500/50 rounded-full w-32 h-32 flex items-center justify-center mx-auto">
+                        <span class="text-7xl font-extrabold text-gradient-hero">3</span>
+                    </div>
+                </div>
+                <h3 class="text-3xl font-bold text-white mb-4">Get Results</h3>
+                <p class="text-gray-300 text-xl">Receive tailored versions and actionable improvements</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section - Epic Dark -->
+<div class="relative py-40 bg-gradient-to-br from-indigo-950 via-purple-950 to-pink-950 overflow-hidden">
+    <!-- Animated background elements -->
+    <div class="absolute inset-0 opacity-20">
+        <div class="absolute top-10 left-10 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-pink-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+    </div>
+    
+    <div class="relative container mx-auto px-4 text-center">
+        <div data-animation="fade-in" data-delay="0">
+            <h2 class="text-8xl font-extrabold mb-8 text-white">Ready to Transform<br>Your Career?</h2>
+            <p class="text-3xl text-gray-300 mb-12 max-w-3xl mx-auto">Join thousands of successful job seekers who landed their dream roles</p>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-lg bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-600 hover:via-orange-600 hover:to-red-600 border-none text-white text-2xl px-16 py-8 h-auto shadow-2xl hover:shadow-orange-500/50 transition-all duration-300">
+                <i class="fas fa-user-plus mr-4 text-3xl"></i>Sign Up Now - It's Free
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<style>
+    @keyframes blob {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        33% { transform: translate(30px, -50px) scale(1.1); }
+        66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+    
+    .animate-blob {
+        animation: blob 7s infinite;
+    }
+    
+    .animation-delay-2000 {
+        animation-delay: 2s;
+    }
+    
+    .animation-delay-4000 {
+        animation-delay: 4s;
+    }
+</style>
+{% endblock %}

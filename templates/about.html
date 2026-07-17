@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}About - AIResumeForge{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-20">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-6xl font-bold mb-8 text-center"><span class="gradient-text">About AIResumeForge</span></h1>
+        <p class="text-2xl text-center text-gray-400 mb-16">The future of resume optimization powered by AI</p>
+        
+        <div class="prose prose-lg max-w-none">
+            <div class="card bg-base-100 shadow-xl mb-8">
+                <div class="card-body">
+                    <h2 class="card-title text-3xl">Our Mission</h2>
+                    <p class="text-xl text-gray-400">
+                        AIResumeForge was built to democratize access to professional resume optimization. 
+                        We believe everyone deserves a chance to stand out in the competitive job market, 
+                        and AI technology makes that possible.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="card bg-base-200">
+                    <div class="card-body text-center">
+                        <i class="fas fa-rocket text-5xl text-primary mb-4"></i>
+                        <h3 class="text-2xl font-bold">Innovation</h3>
+                        <p>Cutting-edge AI technology</p>
+                    </div>
+                </div>
+                <div class="card bg-base-200">
+                    <div class="card-body text-center">
+                        <i class="fas fa-heart text-5xl text-error mb-4"></i>
+                        <h3 class="text-2xl font-bold">User-First</h3>
+                        <p>Designed for job seekers</p>
+                    </div>
+                </div>
+                <div class="card bg-base-200">
+                    <div class="card-body text-center">
+                        <i class="fas fa-shield-alt text-5xl text-success mb-4"></i>
+                        <h3 class="text-2xl font-bold">Privacy</h3>
+                        <p>Your data stays secure</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

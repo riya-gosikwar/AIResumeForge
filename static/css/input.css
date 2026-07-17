@@ -1,0 +1,315 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  * {
+    @apply m-0 p-0 box-border;
+  }
+  
+  body {
+    @apply font-['Inter',sans-serif] antialiased;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+}
+
+@layer components {
+  /* Glassmorphic Card */
+  .glass-card {
+    @apply bg-black/20 backdrop-blur-xl border border-white/5 shadow-2xl rounded-2xl;
+    @apply transition-all duration-300 ease-out;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-font-smoothing: subpixel-antialiased;
+  }
+  
+  .glass-card:hover {
+    @apply bg-black/30 border-white/10 shadow-[0_20px_60px_rgba(168,85,247,0.3)];
+    @apply -translate-y-1 scale-[1.02];
+  }
+  
+  /* Neon Glow Effects */
+  .neon-glow {
+    @apply shadow-[0_0_20px_rgba(168,85,247,0.5)];
+  }
+  
+  .neon-glow-green {
+    @apply shadow-[0_0_20px_rgba(0,242,96,0.5)];
+  }
+  
+  .neon-glow-blue {
+    @apply shadow-[0_0_20px_rgba(59,130,246,0.5)];
+  }
+  
+  .neon-border-glow {
+    @apply border-2 border-purple-500/50 shadow-[0_0_15px_rgba(168,85,247,0.4),inset_0_0_15px_rgba(168,85,247,0.1)];
+  }
+  
+  /* Gradient Text Utilities */
+  .text-gradient-purple {
+    @apply bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-green {
+    @apply bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-blue {
+    @apply bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent;
+  }
+  
+  /* Premium Buttons */
+  .btn-premium-purple {
+    @apply bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500;
+    @apply text-white font-semibold rounded-xl px-6 py-3;
+    @apply shadow-lg hover:shadow-[0_0_30px_rgba(168,85,247,0.5)];
+    @apply transition-all duration-300 hover:scale-105 hover:brightness-125;
+    @apply border-none outline-none;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-font-smoothing: subpixel-antialiased;
+  }
+  
+  .btn-premium-green {
+    @apply bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500;
+    @apply text-white font-semibold rounded-xl px-6 py-3;
+    @apply shadow-lg hover:shadow-[0_0_30px_rgba(16,185,129,0.5)];
+    @apply transition-all duration-300 hover:scale-105 hover:brightness-125;
+    @apply border-none outline-none;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-font-smoothing: subpixel-antialiased;
+  }
+  
+  .btn-premium-blue {
+    @apply bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500;
+    @apply text-white font-semibold rounded-xl px-6 py-3;
+    @apply shadow-lg hover:shadow-[0_0_30px_rgba(59,130,246,0.5)];
+    @apply transition-all duration-300 hover:scale-105 hover:brightness-125;
+    @apply border-none outline-none;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-font-smoothing: subpixel-antialiased;
+  }
+  
+  /* Glassmorphic Navbar */
+  .navbar-glass {
+    @apply bg-black/30 backdrop-blur-md border-b border-white/10;
+    @apply sticky top-0 z-50 shadow-lg;
+  }
+  
+  /* Stats Card Special */
+  .stat-card {
+    @apply glass-card p-6 relative overflow-hidden;
+  }
+  
+  .stat-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent opacity-0;
+    @apply transition-opacity duration-300;
+  }
+  
+  .stat-card:hover::before {
+    @apply opacity-100;
+  }
+  
+  /* Inner Glow Effect */
+  .inner-glow {
+    box-shadow: inset 0 0 20px rgba(168, 85, 247, 0.1);
+  }
+  
+  /* Pulsing Ring Animation */
+  .pulse-ring {
+    @apply relative;
+  }
+  
+  .pulse-ring::before {
+    content: '';
+    @apply absolute inset-0 rounded-full;
+    @apply border-2 border-purple-500;
+    @apply animate-ping opacity-75;
+  }
+  
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    @apply w-3;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-900;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-purple-600 to-indigo-600 rounded-full;
+    @apply hover:from-purple-500 hover:to-indigo-500;
+  }
+}
+
+@layer utilities {
+  /* Background Patterns */
+  .bg-dark-gradient {
+    @apply bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-950;
+  }
+  
+  .bg-dark-noise {
+    background-image: 
+      linear-gradient(to bottom right, #1e1b4b, #581c87, #0f172a),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    @apply bg-fixed;
+  }
+  
+  /* Hover Glow Effects */
+  .hover-glow-purple:hover {
+    @apply shadow-[0_0_40px_rgba(168,85,247,0.6)];
+  }
+  
+  .hover-glow-green:hover {
+    @apply shadow-[0_0_40px_rgba(16,185,129,0.6)];
+  }
+  
+  /* Text Shadows for Readability */
+  .text-shadow-sm {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+  
+  .text-shadow-md {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+  
+  .text-shadow-glow {
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.8);
+  }
+  
+  /* Fade In Animations */
+  .fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  .fade-in-delay-1 {
+    animation: fadeIn 0.8s ease-out 0.2s forwards;
+    @apply opacity-0;
+  }
+  
+  .fade-in-delay-2 {
+    animation: fadeIn 0.8s ease-out 0.4s forwards;
+    @apply opacity-0;
+  }
+  
+  .fade-in-delay-3 {
+    animation: fadeIn 0.8s ease-out 0.6s forwards;
+    @apply opacity-0;
+  }
+  
+  .fade-in-delay-4 {
+    animation: fadeIn 0.8s ease-out 0.8s forwards;
+    @apply opacity-0;
+  }
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.8);
+  }
+}
+
+/* Utility Classes for Animations */
+.animate-shimmer {
+  animation: shimmer 3s infinite linear;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  background-size: 1000px 100%;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Loading Spinner */
+.spinner {
+  @apply inline-block w-8 h-8 border-4 border-purple-500 border-t-transparent rounded-full animate-spin;
+}
+
+/* Fix for text blur on hover/scale transforms */
+.btn, button, a {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* Apply fix to all hover scale elements */
+[class*="hover:scale"] {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: subpixel-antialiased;
+  will-change: transform;
+}
+
+/* Selection Color */
+::selection {
+  @apply bg-purple-500/30 text-white;
+}
+
+::-moz-selection {
+  @apply bg-purple-500/30 text-white;
+}

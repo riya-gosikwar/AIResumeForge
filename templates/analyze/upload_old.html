@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Resume - AIResumeForge{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-12">
+    <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8 animate-fadeIn">
+            <h1 class="text-5xl font-bold mb-4"><span class="gradient-text">Upload Your Resume</span></h1>
+            <p class="text-xl text-gray-400">Supports PDF and DOCX formats • Maximum 16MB</p>
+        </div>
+        
+        <div class="card bg-base-100 shadow-2xl">
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+                    
+                    <!-- File Upload Area -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text text-lg font-semibold"><i class="fas fa-file-upload mr-2"></i>Select Resume File</span>
+                        </label>
+                        <div class="border-2 border-dashed border-primary rounded-lg p-12 text-center hover:bg-base-200 transition cursor-pointer" id="dropZone">
+                            <i class="fas fa-cloud-upload-alt text-6xl text-primary mb-4"></i>
+                            <p class="text-xl mb-2">Drag & drop your resume here</p>
+                            <p class="text-gray-400 mb-4">or</p>
+                            {{ form.resume_file(class="file-input file-input-bordered file-input-primary w-full max-w-xs", id="fileInput") }}
+                        </div>
+                        {% if form.resume_file.errors %}
+                            <label class="label"><span class="label-text-alt text-error">{{ form.resume_file.errors[0] }}</span></label>
+                        {% endif %}
+                        <div id="fileInfo" class="mt-4 hidden">
+                            <div class="alert alert-info">
+                                <i class="fas fa-file text-2xl"></i>
+                                <div>
+                                    <h3 class="font-bold">Selected File</h3>
+                                    <p id="fileName" class="text-sm"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <!-- Title -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text"><i class="fas fa-heading mr-2"></i>Resume Title (Optional)</span>
+                        </label>
+                        {{ form.title(class="input input-bordered", placeholder="e.g., Software Engineer Resume") }}
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text"><i class="fas fa-align-left mr-2"></i>Description (Optional)</span>
+                        </label>
+                        {{ form.description(class="textarea textarea-bordered h-24", placeholder="Add notes about this resume version...") }}
+                    </div>
+                    
+                    <!-- Primary Resume Checkbox -->
+                    <div class="form-control">
+                        <label class="cursor-pointer label justify-start">
+                            {{ form.is_primary(class="checkbox checkbox-primary mr-3") }}
+                            <span class="label-text">Set as primary resume</span>
+                        </label>
+                    </div>
+                    
+                    <div class="card-actions justify-end mt-6">
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">
+                            <i class="fas fa-upload mr-2"></i>Upload & Parse Resume
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Features Info -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+            <div class="card bg-base-200">
+                <div class="card-body text-center">
+                    <i class="fas fa-shield-alt text-3xl text-success mb-2"></i>
+                    <h3 class="font-bold">Secure Storage</h3>
+                    <p class="text-sm text-gray-400">Your resumes are encrypted and private</p>
+                </div>
+            </div>
+            <div class="card bg-base-200">
+                <div class="card-body text-center">
+                    <i class="fas fa-robot text-3xl text-primary mb-2"></i>
+                    <h3 class="font-bold">AI-Powered</h3>
+                    <p class="text-sm text-gray-400">Advanced parsing with AI entity extraction</p>
+                </div>
+            </div>
+            <div class="card bg-base-200">
+                <div class="card-body text-center">
+                    <i class="fas fa-tachometer-alt text-3xl text-warning mb-2"></i>
+                    <h3 class="font-bold">Instant Analysis</h3>
+                    <p class="text-sm text-gray-400">Get results in seconds</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Drag and drop functionality
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const fileInfo = document.getElementById('fileInfo');
+    const fileName = document.getElementById('fileName');
+    
+    dropZone.addEventListener('click', () => fileInput.click());
+    
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('bg-base-300');
+    });
+    
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('bg-base-300');
+    });
+    
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('bg-base-300');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            fileInput.files = files;
+            showFileInfo(files[0]);
+        }
+    });
+    
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            showFileInfo(e.target.files[0]);
+        }
+    });
+    
+    function showFileInfo(file) {
+        fileName.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+        fileInfo.classList.remove('hidden');
+    }
+</script>
+{% endblock %}

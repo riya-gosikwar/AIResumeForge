@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - AIResumeForge{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-12">
+    <!-- Header -->
+    <div class="text-center mb-12" data-animation="fade-in" data-delay="0">
+        <h1 class="text-6xl font-extrabold mb-4 text-gradient-hero">My Profile</h1>
+        <p class="text-gray-300 text-xl">Manage your account and preferences</p>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Profile Card - Deep Tech Dark -->
+        <div class="glass-card border border-purple-500/30 neon-glow rounded-2xl overflow-hidden" data-animation="fade-in" data-delay="100">
+            <div class="bg-gradient-to-br from-purple-900/50 via-indigo-900/50 to-blue-900/50 p-8">
+                <div class="text-center">
+                    <!-- Avatar with animated glow -->
+                    <div class="relative inline-block mb-6">
+                        <div class="absolute -inset-2 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 rounded-full blur-xl opacity-75 animate-pulse-glow"></div>
+                        <div class="relative bg-gradient-to-br from-purple-500 to-pink-500 rounded-full w-32 h-32 flex items-center justify-center shadow-2xl border-4 border-purple-400/50">
+                            <span class="text-6xl font-bold text-white">{{ current_user.username[0].upper() }}</span>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-3xl font-bold text-white mb-2">{{ current_user.username }}</h2>
+                    <p class="text-gray-300 text-lg mb-6 flex items-center justify-center gap-2">
+                        <i class="fas fa-envelope text-purple-400"></i>
+                        {{ current_user.email }}
+                    </p>
+                    
+                    <div class="border-t border-white/10 pt-6 space-y-4">
+                        <!-- Stats with neon effect -->
+                        <div class="bg-black/30 backdrop-blur-sm rounded-xl p-4 border border-emerald-500/30 hover:border-emerald-500/60 transition-all duration-300">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-gradient-to-br from-emerald-500 to-green-600 p-3 rounded-lg">
+                                    <i class="fas fa-calendar-alt text-white text-xl"></i>
+                                </div>
+                                <div class="text-left">
+                                    <div class="text-gray-400 text-sm">Member Since</div>
+                                    <div class="text-white font-bold text-lg">{{ current_user.created_at.strftime('%b %Y') }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-black/30 backdrop-blur-sm rounded-xl p-4 border border-blue-500/30 hover:border-blue-500/60 transition-all duration-300">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-gradient-to-br from-blue-500 to-indigo-600 p-3 rounded-lg">
+                                    <i class="fas fa-clock text-white text-xl"></i>
+                                </div>
+                                <div class="text-left">
+                                    <div class="text-gray-400 text-sm">Last Login</div>
+                                    <div class="text-white font-bold text-lg">{{ current_user.last_login.strftime('%b %d') if current_user.last_login else 'N/A' }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Edit Profile Form - Deep Tech Dark -->
+        <div class="lg:col-span-2" data-animation="fade-in" data-delay="200">
+            <div class="glass-card border border-indigo-500/30 rounded-2xl overflow-hidden">
+                <div class="bg-gradient-to-br from-indigo-950/80 via-purple-950/80 to-slate-950/80 backdrop-blur-xl p-8">
+                    <!-- Header with gradient icon -->
+                    <div class="flex items-center gap-4 mb-8 pb-6 border-b border-white/10">
+                        <div class="bg-gradient-to-br from-purple-600 to-pink-600 p-4 rounded-xl shadow-lg neon-glow">
+                            <i class="fas fa-user-edit text-white text-3xl"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-white">Edit Profile</h2>
+                    </div>
+                    
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Full Name -->
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text text-gray-300 font-semibold text-lg flex items-center gap-2">
+                                        <i class="fas fa-user text-purple-400"></i>Full Name
+                                    </span>
+                                </label>
+                                {{ form.full_name(class="input bg-black/40 border-2 border-white/10 focus:border-purple-500 text-white placeholder-gray-500 backdrop-blur-sm text-lg") }}
+                            </div>
+                            
+                            <!-- Email -->
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text text-gray-300 font-semibold text-lg flex items-center gap-2">
+                                        <i class="fas fa-envelope text-pink-400"></i>Email
+                                    </span>
+                                </label>
+                                {{ form.email(class="input bg-black/40 border-2 border-white/10 focus:border-pink-500 text-white placeholder-gray-500 backdrop-blur-sm text-lg") }}
+                                {% if form.email.errors %}
+                                    <label class="label"><span class="label-text-alt text-red-400 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i>{{ form.email.errors[0] }}</span></label>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Phone -->
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text text-gray-300 font-semibold text-lg flex items-center gap-2">
+                                        <i class="fas fa-phone text-blue-400"></i>Phone
+                                    </span>
+                                </label>
+                                {{ form.phone(class="input bg-black/40 border-2 border-white/10 focus:border-blue-500 text-white placeholder-gray-500 backdrop-blur-sm text-lg") }}
+                            </div>
+                            
+                            <!-- Theme -->
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text text-gray-300 font-semibold text-lg flex items-center gap-2">
+                                        <i class="fas fa-palette text-indigo-400"></i>Theme
+                                    </span>
+                                </label>
+                                {{ form.theme_preference(class="select bg-black/40 border-2 border-white/10 focus:border-indigo-500 text-white backdrop-blur-sm text-lg") }}
+                            </div>
+                            
+                            <!-- LinkedIn -->
+                            <div class="form-control md:col-span-2">
+                                <label class="label">
+                                    <span class="label-text text-gray-300 font-semibold text-lg flex items-center gap-2">
+                                        <i class="fab fa-linkedin text-blue-400"></i>LinkedIn URL
+                                    </span>
+                                </label>
+                                {{ form.linkedin(class="input bg-black/40 border-2 border-white/10 focus:border-blue-500 text-white placeholder-gray-500 backdrop-blur-sm text-lg", placeholder="https://linkedin.com/in/yourprofile") }}
+                            </div>
+                            
+                            <!-- GitHub -->
+                            <div class="form-control md:col-span-2">
+                                <label class="label">
+                                    <span class="label-text text-gray-300 font-semibold text-lg flex items-center gap-2">
+                                        <i class="fab fa-github text-gray-300"></i>GitHub URL
+                                    </span>
+                                </label>
+                                {{ form.github(class="input bg-black/40 border-2 border-white/10 focus:border-gray-400 text-white placeholder-gray-500 backdrop-blur-sm text-lg", placeholder="https://github.com/yourusername") }}
+                            </div>
+                            
+                            <!-- Portfolio -->
+                            <div class="form-control md:col-span-2">
+                                <label class="label">
+                                    <span class="label-text text-gray-300 font-semibold text-lg flex items-center gap-2">
+                                        <i class="fas fa-globe text-emerald-400"></i>Portfolio URL
+                                    </span>
+                                </label>
+                                {{ form.portfolio(class="input bg-black/40 border-2 border-white/10 focus:border-emerald-500 text-white placeholder-gray-500 backdrop-blur-sm text-lg", placeholder="https://yourportfolio.com") }}
+                            </div>
+                        </div>
+                        
+                        <!-- Action Button -->
+                        <div class="mt-8 pt-6 border-t border-white/10">
+                            <button type="submit" class="btn bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 hover:brightness-125 border-none text-white w-full text-lg shadow-lg hover:shadow-purple-500/50 transition-all duration-300">
+                                <i class="fas fa-save mr-2"></i>Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

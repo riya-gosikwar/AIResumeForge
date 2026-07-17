@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AIResumeForge - AI-Powered Resume Optimization{% endblock %}</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.19/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <script>
+        // Tailwind config for custom theme
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#0f172a',
+                        'dark-surface': '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(to bottom right, #1e1b4b, #581c87, #0f172a);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.3);
+            transform: translateY(-4px) scale(1.02);
+        }
+        
+        .navbar-glass {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Gradient Text */
+        .gradient-text { 
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            filter: brightness(1.2);
+        }
+        
+        .text-gradient-hero {
+            background: linear-gradient(to right, #a78bfa, #c084fc, #e879f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Neon Glow */
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+        }
+        
+        .neon-border {
+            border: 2px solid rgba(168, 85, 247, 0.5);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4), inset 0 0 15px rgba(168, 85, 247, 0.1);
+        }
+        
+        /* Premium Buttons */
+        .btn-premium {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-premium:hover {
+            transform: scale(1.05);
+            filter: brightness(1.25);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.6);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover { 
+            transform: translateY(-8px) scale(1.02); 
+        }
+        
+        /* Animations */
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(30px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.8); }
+        }
+        
+        .animate-fadeIn { animation: fadeIn 0.8s ease-out; }
+        .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(to bottom, #a855f7, #6366f1); 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #a855f7; }
+        
+        /* Selection */
+        ::selection {
+            background: rgba(168, 85, 247, 0.3);
+            color: white;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="min-h-screen">
+    <!-- Glassmorphic Navbar -->
+    <div class="navbar navbar-glass sticky top-0 z-50 shadow-2xl">
+        <div class="navbar-start">
+            <div class="dropdown">
+                <label tabindex="0" class="btn btn-ghost lg:hidden text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /></svg>
+                </label>
+                <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow glass-card rounded-box w-52">
+                    {% if current_user.is_authenticated %}
+                        <li><a href="{{ url_for('dashboard.index') }}" class="text-white hover:text-purple-400"><i class="fas fa-home mr-2"></i>Dashboard</a></li>
+                        <li><a href="{{ url_for('analyze.upload') }}" class="text-white hover:text-purple-400"><i class="fas fa-upload mr-2"></i>Upload Resume</a></li>
+                        <li><a href="{{ url_for('dashboard.resumes') }}" class="text-white hover:text-purple-400"><i class="fas fa-file-alt mr-2"></i>Resumes</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('main.features') }}" class="text-white hover:text-purple-400">Features</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <a href="{{ url_for('main.index') }}" class="btn btn-ghost text-xl font-bold normal-case hover:bg-transparent">
+                <i class="fas fa-robot text-cyan-400 mr-2 text-2xl" style="filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.6));"></i>
+                <span class="gradient-text text-2xl" style="text-shadow: 0 0 20px rgba(6, 182, 212, 0.3);">AIResumeForge</span>
+            </a>
+        </div>
+        <div class="navbar-center hidden lg:flex">
+            <ul class="menu menu-horizontal px-1 text-base font-medium">
+            <ul class="menu menu-horizontal px-1 text-base font-medium">
+                {% if current_user.is_authenticated %}
+                    <li><a href="{{ url_for('dashboard.index') }}" class="text-white hover:text-purple-400 hover:bg-white/10 transition-colors"><i class="fas fa-home mr-2"></i>Dashboard</a></li>
+                    <li><a href="{{ url_for('analyze.upload') }}" class="text-white hover:text-purple-400 hover:bg-white/10 transition-colors"><i class="fas fa-upload mr-2"></i>Upload</a></li>
+                    <li><a href="{{ url_for('dashboard.resumes') }}" class="text-white hover:text-purple-400 hover:bg-white/10 transition-colors"><i class="fas fa-file-alt mr-2"></i>Resumes</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('main.features') }}" class="text-white hover:text-purple-400 hover:bg-white/10 transition-colors">Features</a></li>
+                    <li><a href="{{ url_for('main.about') }}" class="text-white hover:text-purple-400 hover:bg-white/10 transition-colors">About</a></li>
+                {% endif %}
+            </ul>
+        </div>
+        <div class="navbar-end gap-3">
+            {% if current_user.is_authenticated %}
+                <div class="dropdown dropdown-end">
+                    <label tabindex="0" class="btn btn-ghost btn-circle avatar pulse-ring">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 text-white flex items-center justify-center font-bold shadow-lg neon-glow">
+                            <span class="text-lg">{{ current_user.username[0].upper() }}</span>
+                        </div>
+                    </label>
+                    <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow glass-card rounded-box w-52">
+                        <li class="menu-title"><span class="gradient-text font-bold text-base">{{ current_user.username }}</span></li>
+                        <li><a href="{{ url_for('auth.profile') }}" class="text-white hover:text-purple-400"><i class="fas fa-user mr-2"></i>Profile</a></li>
+                        <li><a href="{{ url_for('auth.logout') }}" class="text-white hover:text-red-400"><i class="fas fa-sign-out-alt mr-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}" class="btn btn-ghost text-white hover:text-purple-400 font-medium">Login</a>
+                <a href="{{ url_for('auth.register') }}" class="btn bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white border-none shadow-lg hover:shadow-purple-500/50 btn-premium">Get Started</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="fixed top-20 right-4 z-50 space-y-2 animate-fadeIn">
+                {% for category, message in messages %}
+                    <div class="alert {% if category == 'success' %}alert-success{% elif category == 'error' %}alert-error{% else %}alert-info{% endif %} shadow-2xl max-w-md glass-card border-none">
+                        <div>
+                            {% if category == 'success' %}<i class="fas fa-check-circle text-xl"></i>
+                            {% elif category == 'error' %}<i class="fas fa-exclamation-circle text-xl"></i>
+                            {% else %}<i class="fas fa-info-circle text-xl"></i>{% endif %}
+                            <span class="font-medium text-white">{{ message }}</span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    
+    <main class="min-h-screen py-8">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <footer class="footer footer-center p-10 glass-card text-white mt-20 border-t border-white/10">
+        <div>
+            <p class="font-bold text-2xl gradient-text mb-2">AIResumeForge</p>
+            <p class="text-gray-300 font-medium">© 2026 AIResumeForge. Empowering careers with AI.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        // Load saved theme or default to dark
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        html.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+        
+        themeToggle?.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+        
+        function updateThemeIcon(theme) {
+            const icon = themeToggle?.querySelector('i');
+            if (icon) {
+                icon.className = theme === 'dark' ? 'fas fa-sun text-xl' : 'fas fa-moon text-xl';
+            }
+        }
+        
+        // Auto-hide alerts
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(alert => {
+                alert.style.transition = 'opacity 0.5s, transform 0.5s';
+                alert.style.opacity = '0';
+                alert.style.transform = 'translateX(100%)';
+                setTimeout(() => alert.remove(), 500);
+            });
+        }, 5000);
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

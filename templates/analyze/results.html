@@ -1,0 +1,282 @@
+{% extends 'base.html' %}
+
+{% block title %}Analysis Results - AIResumeForge{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="mb-12 animate-fadeIn">
+        <a href="{{ url_for('dashboard.index') }}" class="btn btn-ghost btn-sm mb-6 text-white hover:text-purple-400 hover:bg-white/10">
+            <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+        </a>
+        <h1 class="text-5xl lg:text-6xl font-extrabold mb-4 tracking-tight">
+            <span class="text-gradient-hero">Analysis Results</span>
+        </h1>
+        <p class="text-2xl font-medium text-gray-300">{{ analysis.job_title }} {% if analysis.company_name %}at <span class="font-bold text-purple-400">{{ analysis.company_name }}</span>{% endif %}</p>
+    </div>
+    
+    <!-- Main Score Card -->
+    <div class="glass-card p-8 mb-12 fade-in-delay-1">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-center md:text-left">
+                <div class="relative inline-block mb-6">
+                    <div class="w-40 h-40 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-2xl neon-glow animate-pulse-glow relative">
+                        <span class="text-6xl font-black text-white relative z-10">{{ analysis.ats_score|int }}</span>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg class="w-40 h-40 transform -rotate-90">
+                                <circle cx="80" cy="80" r="70" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="none" />
+                                <circle cx="80" cy="80" r="70" stroke="white" stroke-width="8" fill="none" 
+                                        stroke-dasharray="{{ (analysis.ats_score / 100 * 440)|round }}, 440" 
+                                        stroke-linecap="round" class="transition-all duration-1000" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-white mb-4">ATS Score</p>
+                <div class="mt-4 flex flex-col gap-3">
+                    {% if analysis.ats_score >= 75 %}
+                        <div class="badge badge-success badge-lg px-6 py-4 text-base font-semibold">
+                            <i class="fas fa-star mr-2"></i>Excellent Match
+                        </div>
+                    {% elif analysis.ats_score >= 50 %}
+                        <div class="badge badge-warning badge-lg px-6 py-4 text-base font-semibold">
+                            <i class="fas fa-thumbs-up mr-2"></i>Good Match
+                        </div>
+                    {% else %}
+                        <div class="badge badge-error badge-lg px-6 py-4 text-base font-semibold">
+                            <i class="fas fa-chart-line mr-2"></i>Needs Improvement
+                        </div>
+                    {% endif %}
+                </div>
+                    
+                <!-- AI Improve Button -->
+                {% if analysis.ats_score < 85 %}
+                <div class="flex flex-col gap-3 mt-6">
+                    <a href="{{ url_for('analyze.generate_resume_versions', analysis_id=analysis.id) }}" 
+                       class="btn btn-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-purple-500/50 transition-all duration-300 hover:brightness-125 border-none">
+                        <i class="fas fa-layer-group text-xl"></i>
+                        <span class="text-lg">Generate 5 JD-Tailored Versions</span>
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="flex-1 max-w-md">
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-white mb-4 text-center">Score Analysis</h3>
+                    
+                    <!-- Keyword Score Bar -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-semibold text-purple-300">Keywords Match</span>
+                            <span class="text-sm font-bold text-white">{{ analysis.keyword_score|int }}%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-3 overflow-hidden">
+                            <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-3 rounded-full transition-all duration-1000" style="width: {{ analysis.keyword_score|int }}%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Semantic Score Bar -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-semibold text-emerald-300">Semantic Match</span>
+                            <span class="text-sm font-bold text-white">{{ analysis.semantic_score|int }}%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-3 overflow-hidden">
+                            <div class="bg-gradient-to-r from-emerald-500 to-teal-500 h-3 rounded-full transition-all duration-1000" style="width: {{ analysis.semantic_score|int }}%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Structure Score Bar -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-semibold text-blue-300">Structure Quality</span>
+                            <span class="text-sm font-bold text-white">{{ analysis.structure_score|int }}%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-3 overflow-hidden">
+                            <div class="bg-gradient-to-r from-blue-500 to-cyan-500 h-3 rounded-full transition-all duration-1000" style="width: {{ analysis.structure_score|int }}%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skills Score Bar -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-semibold text-orange-300">Skills Match</span>
+                            <span class="text-sm font-bold text-white">{{ analysis.skills_score|int }}%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-3 overflow-hidden">
+                            <div class="bg-gradient-to-r from-orange-500 to-red-500 h-3 rounded-full transition-all duration-1000" style="width: {{ analysis.skills_score|int }}%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Score Breakdown -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div class="stat-card glass-card p-6 rounded-2xl fade-in-delay-2">
+            <div class="flex items-center justify-between mb-4">
+                <div class="p-4 bg-gradient-to-br from-purple-500/20 to-indigo-500/20 rounded-xl neon-border">
+                    <i class="fas fa-key text-4xl text-purple-400"></i>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <p class="text-sm font-medium text-gray-400 uppercase tracking-wider">Keyword Match</p>
+                <p class="text-4xl font-extrabold text-white">{{ analysis.keyword_score|int }}%</p>
+                <p class="text-sm text-gray-400">{{ chart_data.keyword_stats.matched }}/{{ chart_data.keyword_stats.matched + chart_data.keyword_stats.missing }} matched</p>
+            </div>
+        </div>
+        
+        <div class="stat-card glass-card p-6 rounded-2xl fade-in-delay-3">
+            <div class="flex items-center justify-between mb-4">
+                <div class="p-4 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-xl" style="border: 2px solid rgba(16, 185, 129, 0.5); box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);">
+                    <i class="fas fa-brain text-4xl text-emerald-400"></i>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <p class="text-sm font-medium text-gray-400 uppercase tracking-wider">Semantic Match</p>
+                <p class="text-4xl font-extrabold text-white">{{ analysis.semantic_score|int }}%</p>
+                <p class="text-sm text-gray-400">Content relevance</p>
+            </div>
+        </div>
+        
+        <div class="stat-card glass-card p-6 rounded-2xl fade-in-delay-4">
+            <div class="flex items-center justify-between mb-4">
+                <div class="p-4 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-xl" style="border: 2px solid rgba(59, 130, 246, 0.5); box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);">
+                    <i class="fas fa-layer-group text-4xl text-blue-400"></i>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <p class="text-sm font-medium text-gray-400 uppercase tracking-wider">Structure</p>
+                <p class="text-4xl font-extrabold text-white">{{ analysis.structure_score|int }}%</p>
+                <p class="text-sm text-gray-400">Format quality</p>
+            </div>
+        </div>
+        
+        <div class="stat-card glass-card p-6 rounded-2xl fade-in-delay-4">
+            <div class="flex items-center justify-between mb-4">
+                <div class="p-4 bg-gradient-to-br from-amber-500/20 to-orange-500/20 rounded-xl" style="border: 2px solid rgba(245, 158, 11, 0.5); box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);">
+                    <i class="fas fa-code text-4xl text-amber-400"></i>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <p class="text-sm font-medium text-gray-400 uppercase tracking-wider">Skills Match</p>
+                <p class="text-4xl font-extrabold text-white">{{ analysis.skills_score|int if analysis.skills_score else 0 }}%</p>
+                <p class="text-sm text-gray-400">Technical skills</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Keywords Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <div class="glass-card p-6 rounded-2xl">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <span class="p-3 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-xl neon-glow-green mr-3">
+                    <i class="fas fa-check text-emerald-400 text-xl"></i>
+                </span>
+                <span class="text-white font-extrabold">Matched Keywords</span>
+                <span class="ml-3 badge badge-success badge-lg">{{ chart_data.keyword_stats.matched }}</span>
+            </h2>
+            <div class="flex flex-wrap gap-2 mt-4">
+                {% for keyword in analysis.matched_keywords[:20] %}
+                    <div class="badge badge-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-medium px-4 py-3 hover:bg-emerald-500/30 transition-all">
+                        <i class="fas fa-check-circle mr-1"></i>{{ keyword }}
+                    </div>
+                {% endfor %}
+                {% if analysis.matched_keywords|length > 20 %}
+                    <div class="badge badge-outline badge-lg text-gray-400">+{{ analysis.matched_keywords|length - 20 }} more</div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="glass-card p-6 rounded-2xl">
+            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                <span class="p-3 bg-gradient-to-br from-red-500/20 to-pink-500/20 rounded-xl" style="box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);">
+                    <i class="fas fa-times text-red-400 text-xl"></i>
+                </span>
+                <span class="text-white font-extrabold">Missing Keywords</span>
+                <span class="ml-3 badge badge-error badge-lg">{{ chart_data.keyword_stats.missing }}</span>
+            </h2>
+            <div class="flex flex-wrap gap-2 mt-4">
+                {% for keyword in analysis.missing_keywords[:20] %}
+                    <div class="badge badge-lg bg-red-500/20 text-red-300 border border-red-500/30 font-medium px-4 py-3 hover:bg-red-500/30 transition-all">
+                        <i class="fas fa-exclamation-circle mr-1"></i>{{ keyword }}
+                    </div>
+                {% endfor %}
+                {% if analysis.missing_keywords|length > 20 %}
+                    <div class="badge badge-outline badge-lg text-gray-400">+{{ analysis.missing_keywords|length - 20 }} more</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Strengths and Weaknesses -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <div class="glass-card p-6 rounded-2xl">
+            <h2 class="text-2xl font-bold mb-6 flex items-center text-white">
+                <i class="fas fa-trophy text-yellow-400 mr-3 text-3xl"></i>Strengths
+            </h2>
+            <ul class="space-y-3">
+                {% for strength in analysis.strengths %}
+                    <li class="flex items-start bg-white/5 hover:bg-white/10 border border-emerald-500/30 rounded-xl p-4 transition-all">
+                        <i class="fas fa-check-circle text-emerald-400 text-xl mr-3 mt-1"></i>
+                        <span class="text-gray-300 font-medium">{{ strength }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <div class="glass-card p-6 rounded-2xl">
+            <h2 class="text-2xl font-bold mb-6 flex items-center text-white">
+                <i class="fas fa-chart-line text-blue-400 mr-3 text-3xl"></i>Areas for Improvement
+            </h2>
+            <ul class="space-y-3">
+                {% for weakness in analysis.weaknesses %}
+                    <li class="flex items-start bg-white/5 hover:bg-white/10 border border-blue-500/30 rounded-xl p-4 transition-all">
+                        <i class="fas fa-lightbulb text-blue-400 text-xl mr-3 mt-1"></i>
+                        <span class="text-gray-300 font-medium">{{ weakness }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Recommendations -->
+    <div class="glass-card p-8 mb-12">
+        <h2 class="text-3xl font-bold mb-8 flex items-center">
+            <i class="fas fa-magic text-purple-400 mr-3 text-4xl"></i>
+            <span class="text-gradient-hero">AI Recommendations</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {% for recommendation in analysis.recommendations %}
+                <div class="bg-white/5 hover:bg-white/10 border border-purple-500/30 rounded-xl p-6 transition-all">
+                    <div class="flex items-start">
+                        <div class="bg-gradient-to-br from-purple-600 to-pink-600 text-white rounded-full w-10 h-10 flex items-center justify-center mr-4 mt-1 flex-shrink-0 font-bold shadow-lg neon-glow">
+                            {{ loop.index }}
+                        </div>
+                        <p class="text-gray-300 font-medium leading-relaxed">{{ recommendation }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="flex flex-wrap gap-4 justify-center">
+        <a href="{{ url_for('analyze.upload') }}" class="btn btn-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-purple-500/50 transition-all duration-300 border-none">
+            <i class="fas fa-upload text-xl"></i>
+            <span class="text-lg">Analyze Another Resume</span>
+        </a>
+        <a href="{{ url_for('dashboard.resumes') }}" class="btn btn-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:border-purple-500/50 rounded-xl shadow-lg transition-all duration-300">
+            <i class="fas fa-folder text-xl"></i>
+            <span class="text-lg">My Resumes</span>
+        </a>
+        <button onclick="window.print()" class="btn btn-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:border-purple-500/50 rounded-xl shadow-lg transition-all duration-300">
+            <i class="fas fa-print text-xl"></i>
+            <span class="text-lg">Print Report</span>
+        </button>
+    </div>
+</div>
+
+{% endblock %}

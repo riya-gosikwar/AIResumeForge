@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Processing... - AIResumeForge{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center">
+    <div class="text-center max-w-md">
+        <div class="mb-8">
+            <div class="loader mx-auto mb-6"></div>
+            <h1 class="text-4xl font-bold mb-4"><span class="gradient-text">AI is Analyzing...</span></h1>
+            <p class="text-xl text-gray-400 mb-6">This may take 15-30 seconds</p>
+            
+            <div class="space-y-2" id="statusMessages">
+                <p class="text-sm text-gray-500"><i class="fas fa-check text-success mr-2"></i>Extracting resume content</p>
+                <p class="text-sm text-gray-500"><i class="fas fa-spinner fa-spin text-primary mr-2"></i>Calculating ATS score...</p>
+                <p class="text-sm text-gray-500"><i class="fas fa-spinner fa-spin text-primary mr-2"></i>Analyzing skill gaps...</p>
+                <p class="text-sm text-gray-500"><i class="fas fa-spinner fa-spin text-primary mr-2"></i>Generating recommendations...</p>
+            </div>
+        </div>
+        
+        <progress class="progress progress-primary w-full" id="progressBar"></progress>
+    </div>
+</div>
+
+<script>
+    async function analyzeResume() {
+        const data = {
+            job_description: `{{ job_description }}`,
+            job_title: `{{ job_title }}`,
+            company_name: `{{ company_name }}`
+        };
+        
+        try {
+            const response = await fetch(`{{ url_for('analyze.api_analyze', resume_id=resume.id) }}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                window.location.href = result.redirect_url;
+            } else {
+                alert('Error: ' + (result.error || 'Analysis failed'));
+                window.history.back();
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Analysis failed. Please try again.');
+            window.history.back();
+        }
+    }
+    
+    // Start analysis when page loads
+    window.addEventListener('load', analyzeResume);
+    
+    // Simulate progress
+    let progress = 0;
+    const progressBar = document.getElementById('progressBar');
+    const interval = setInterval(() => {
+        progress += Math.random() * 15;
+        if (progress >= 95) {
+            progress = 95;
+            clearInterval(interval);
+        }
+        progressBar.value = progress;
+    }, 500);
+</script>
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}My Cover Letters - AIResumeForge{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+        <a href="{{ url_for('dashboard.index') }}" class="btn btn-ghost btn-sm mb-4 hover:text-purple-600">
+            <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+        </a>
+        <h1 class="text-5xl font-extrabold mb-3" style="color: #1a202c !important;">
+            My Cover Letters
+        </h1>
+        <p class="text-xl font-medium" style="color: #4a5568 !important;">All your AI-generated cover letters</p>
+    </div>
+
+    <!-- Action Button -->
+    <div class="mb-8">
+        <a href="{{ url_for('dashboard.resumes') }}" class="btn btn-gradient text-white btn-lg">
+            <i class="fas fa-plus mr-2"></i>Generate New Cover Letter
+        </a>
+    </div>
+
+    {% if cover_letters %}
+    <!-- Cover Letters Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {% for letter in cover_letters %}
+        <div class="glass-effect rounded-2xl p-6 transition-transform">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <h3 class="text-xl font-bold mb-2" style="color: #1a202c !important;">
+                        {{ letter.job_title }}
+                    </h3>
+                    <p class="font-medium mb-1" style="color: #667eea !important;">
+                        <i class="fas fa-building mr-2"></i>{{ letter.company_name }}
+                    </p>
+                    <p class="text-sm" style="color: #4a5568 !important;">
+                        <i class="fas fa-calendar mr-2"></i>{{ letter.created_at.strftime('%B %d, %Y') }}
+                    </p>
+                </div>
+                <div class="badge badge-primary badge-lg">{{ letter.tone|title }}</div>
+            </div>
+
+            <div class="bg-gray-50 rounded-lg p-4 mb-4 max-h-32 overflow-hidden">
+                <p class="text-sm" style="color: #1a202c !important;">
+                    {{ letter.content[:200] }}...
+                </p>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="{{ url_for('dashboard.view_cover_letter', letter_id=letter.id) }}" 
+                   class="btn btn-outline border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white btn-sm flex-1">
+                    <i class="fas fa-eye mr-2"></i>View
+                </a>
+                <form method="POST" action="{{ url_for('dashboard.delete_cover_letter', letter_id=letter.id) }}" 
+                      onsubmit="return confirm('Delete this cover letter?');" class="flex-1">
+                    <button type="submit" class="btn btn-error btn-outline btn-sm w-full">
+                        <i class="fas fa-trash mr-2"></i>Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if pagination.pages > 1 %}
+    <div class="flex justify-center mt-8">
+        <div class="btn-group">
+            {% if pagination.has_prev %}
+            <a href="{{ url_for('dashboard.cover_letters', page=pagination.prev_num) }}" class="btn">«</a>
+            {% endif %}
+            
+            {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                {% if page_num %}
+                    <a href="{{ url_for('dashboard.cover_letters', page=page_num) }}" 
+                       class="btn {% if page_num == pagination.page %}btn-active{% endif %}">
+                        {{ page_num }}
+                    </a>
+                {% else %}
+                    <button class="btn btn-disabled">...</button>
+                {% endif %}
+            {% endfor %}
+            
+            {% if pagination.has_next %}
+            <a href="{{ url_for('dashboard.cover_letters', page=pagination.next_num) }}" class="btn">»</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% else %}
+    <!-- Empty State -->
+    <div class="glass-effect rounded-3xl p-16 text-center">
+        <i class="fas fa-envelope-open-text text-8xl text-gray-300 mb-6"></i>
+        <h2 class="text-3xl font-bold mb-4" style="color: #1a202c !important;">No Cover Letters Yet</h2>
+        <p class="text-xl mb-8" style="color: #4a5568 !important;">
+            Generate your first AI-powered cover letter to get started
+        </p>
+        <a href="{{ url_for('dashboard.resumes') }}" class="btn btn-gradient text-white btn-lg">
+            <i class="fas fa-magic mr-2"></i>Create Cover Letter
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Modal for viewing letter -->
+<dialog id="letterModal" class="modal">
+    <div class="modal-box max-w-4xl">
+        <h3 class="font-bold text-2xl mb-4" style="color: #1a202c !important;" id="modalTitle"></h3>
+        <div id="modalContent" class="whitespace-pre-wrap" style="color: #1a202c !important; line-height: 1.8;"></div>
+        <div class="modal-action">
+            <form method="dialog">
+                <button class="btn">Close</button>
+            </form>
+        </div>
+    </div>
+</dialog>
+
+<script>
+function viewLetter(letterId) {
+    // In a real app, you'd fetch the full letter content via AJAX
+    // For now, we'll redirect to a detail page
+    window.location.href = `/dashboard/cover-letter/${letterId}`;
+}
+</script>
+{% endblock %}

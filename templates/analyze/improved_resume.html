@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block title %}AI-Improved Resume - AIResumeForge{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-8" >
+        <div class="inline-block mb-4">
+            <div class="bg-gradient-to-r from-green-400 via-emerald-500 to-teal-500 p-5 rounded-full shadow-2xl">
+                <i class="fas fa-magic text-5xl text-white"></i>
+            </div>
+        </div>
+        <h1 class="text-6xl font-extrabold mb-3">
+            <span class="text-gray-900 font-extrabold">AI-Improved Resume</span>
+        </h1>
+        <p class="text-xl text-gray-600">Your resume optimized from {{ original_score }}% to {{ expected_score }}%</p>
+    </div>
+
+    <!-- Score Comparison -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10" >
+        <div class="glass-effect rounded-2xl p-6 text-center">
+            <div class="text-sm font-semibold text-gray-500 mb-2">ORIGINAL SCORE</div>
+            <div class="text-5xl font-bold text-red-500 mb-2">{{ original_score }}%</div>
+            <div class="badge badge-lg bg-red-100 text-red-700 border-none">Needs Improvement</div>
+        </div>
+        
+        <div class="glass-effect rounded-2xl p-6 text-center bg-gradient-to-br from-green-50 to-emerald-50">
+            <div class="text-sm font-semibold text-gray-500 mb-2">IMPROVEMENT</div>
+            <div class="text-5xl font-bold text-green-600 mb-2">
+                <i class="fas fa-arrow-up"></i> +{{ expected_score - original_score }}%
+            </div>
+            <div class="badge badge-lg bg-green-100 text-green-700 border-none">AI Optimized</div>
+        </div>
+        
+        <div class="glass-effect rounded-2xl p-6 text-center">
+            <div class="text-sm font-semibold text-gray-500 mb-2">EXPECTED SCORE</div>
+            <div class="text-5xl font-bold text-green-500 mb-2">{{ expected_score }}%</div>
+            <div class="badge badge-lg bg-green-100 text-green-700 border-none">ATS Ready</div>
+        </div>
+    </div>
+
+    <!-- Improvements Made -->
+    <div class="glass-effect rounded-2xl p-8 mb-10" >
+        <h2 class="text-3xl font-bold gradient-text mb-6 flex items-center">
+            <i class="fas fa-sparkles mr-3"></i>
+            Improvements Made
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for improvement in improvements %}
+            <div class="flex items-center bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-xl p-4">
+                <div class="bg-green-500 p-2 rounded-full mr-4">
+                    <i class="fas fa-check text-white"></i>
+                </div>
+                <span class="font-medium text-gray-700">{{ improvement }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Before/After Comparison -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10" >
+        <!-- Original Resume -->
+        <div class="glass-effect rounded-2xl overflow-hidden">
+            <div class="bg-gradient-to-r from-red-500 to-pink-500 p-4">
+                <h3 class="text-2xl font-bold text-white flex items-center">
+                    <i class="fas fa-file-alt mr-3"></i>
+                    Original Resume
+                </h3>
+            </div>
+            <div class="p-6 bg-white max-h-[600px] overflow-y-auto">
+                <pre class="whitespace-pre-wrap font-mono text-sm text-gray-700">{{ original_text }}</pre>
+            </div>
+        </div>
+
+        <!-- Improved Resume -->
+        <div class="glass-effect rounded-2xl overflow-hidden">
+            <div class="bg-gradient-to-r from-green-500 to-emerald-500 p-4">
+                <h3 class="text-2xl font-bold text-white flex items-center">
+                    <i class="fas fa-star mr-3"></i>
+                    AI-Improved Resume
+                </h3>
+            </div>
+            <div class="p-6 bg-gradient-to-br from-green-50 to-emerald-50 max-h-[600px] overflow-y-auto">
+                <pre class="whitespace-pre-wrap font-mono text-sm text-gray-800 font-medium">{{ improved_text }}</pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Improved Sections Breakdown -->
+    {% if sections %}
+    <div class="glass-effect rounded-2xl p-8 mb-10" >
+        <h2 class="text-3xl font-bold gradient-text mb-6 flex items-center">
+            <i class="fas fa-layer-group mr-3"></i>
+            Improved Sections
+        </h2>
+        <div class="space-y-6">
+            {% for section_name, content in sections.items() %}
+            <div class="border-2 border-purple-200 rounded-xl overflow-hidden">
+                <div class="bg-gradient-to-r from-purple-100 to-blue-100 p-4 cursor-pointer hover:from-purple-200 hover:to-blue-200 transition" onclick="toggleSection('section{{ loop.index }}')">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center justify-between">
+                        <span>
+                            <i class="fas fa-folder-open mr-2 text-purple-600"></i>
+                            {{ section_name }}
+                        </span>
+                        <i class="fas fa-chevron-down text-purple-600" id="icon-section{{ loop.index }}"></i>
+                    </h3>
+                </div>
+                <div class="p-6 bg-white hidden" id="section{{ loop.index }}">
+                    <pre class="whitespace-pre-wrap font-sans text-gray-700">{{ content }}</pre>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Action Buttons -->
+    <div class="flex flex-wrap gap-4 justify-center mb-10" >
+        <a href="{{ url_for('analyze.download_improved_resume', analysis_id=analysis.id) }}" class="btn btn-lg btn-gradient text-white">
+            <i class="fas fa-download mr-2"></i>
+            Download Improved Resume
+        </a>
+        <a href="{{ url_for('analyze.view_results', analysis_id=analysis.id) }}" class="btn btn-lg btn-outline border-2 border-purple-500 text-purple-600 hover:bg-purple-50">
+            <i class="fas fa-chart-line mr-2"></i>
+            View Full Analysis
+        </a>
+        <button onclick="copyImprovedResume()" class="btn btn-lg btn-outline border-2 border-blue-500 text-blue-600 hover:bg-blue-50">
+            <i class="fas fa-copy mr-2"></i>
+            Copy to Clipboard
+        </button>
+        <a href="{{ url_for('dashboard.index') }}" class="btn btn-lg btn-outline border-2 border-gray-400 text-gray-600 hover:bg-gray-50">
+            <i class="fas fa-home mr-2"></i>
+            Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Tips Section -->
+    <div class="glass-effect rounded-2xl p-8" >
+        <h2 class="text-3xl font-bold gradient-text mb-6 flex items-center">
+            <i class="fas fa-lightbulb mr-3"></i>
+            Next Steps
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6">
+                <div class="text-4xl mb-4">📝</div>
+                <h3 class="font-bold text-lg mb-2">Review & Customize</h3>
+                <p class="text-gray-600">Review the AI suggestions and customize to match your style</p>
+            </div>
+            <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6">
+                <div class="text-4xl mb-4">✅</div>
+                <h3 class="font-bold text-lg mb-2">Verify Facts</h3>
+                <p class="text-gray-600">Ensure all achievements and dates are accurate</p>
+            </div>
+            <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-xl p-6">
+                <div class="text-4xl mb-4">🚀</div>
+                <h3 class="font-bold text-lg mb-2">Apply Confidently</h3>
+                <p class="text-gray-600">Use your optimized resume to apply for your dream job</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Copy Success Toast -->
+<div id="copyToast" class="toast toast-top toast-center hidden">
+    <div class="alert alert-success">
+        <span>✅ Copied to clipboard!</span>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function toggleSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        const icon = document.getElementById('icon-' + sectionId);
+        
+        if (section.classList.contains('hidden')) {
+            section.classList.remove('hidden');
+            section.classList.add('animate-fadeIn');
+            icon.classList.remove('fa-chevron-down');
+            icon.classList.add('fa-chevron-up');
+        } else {
+            section.classList.add('hidden');
+            icon.classList.remove('fa-chevron-up');
+            icon.classList.add('fa-chevron-down');
+        }
+    }
+    
+    function copyImprovedResume() {
+        const improvedText = `{{ improved_text | replace('\n', '\\n') | replace('"', '\\"') }}`;
+        
+        navigator.clipboard.writeText(improvedText).then(() => {
+            // Show toast
+            const toast = document.getElementById('copyToast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }).catch(err => {
+            alert('Failed to copy: ' + err);
+        });
+    }
+</script>
+{% endblock %}

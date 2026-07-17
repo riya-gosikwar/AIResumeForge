@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Features - AIResumeForge{% endblock %}
+
+{% block content %}
+<div class="hero min-h-[50vh] bg-gradient-to-r from-primary to-secondary">
+    <div class="hero-content text-center text-white">
+        <div class="max-w-4xl">
+            <h1 class="text-6xl font-extrabold mb-6" style="color: white !important;">Everything You Need to Win</h1>
+            <p class="text-2xl" style="color: rgba(255, 255, 255, 0.95) !important;">Comprehensive AI-powered tools for resume optimization</p>
+        </div>
+    </div>
+</div>
+
+<div class="container mx-auto px-4 py-20">
+    <div class="space-y-20">
+        <!-- Feature 1 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="badge badge-primary badge-lg mb-4">AI-Powered</div>
+                <h2 class="text-4xl font-bold mb-6" style="color: #1a202c !important;">Advanced ATS Scoring</h2>
+                <p class="text-xl mb-6" style="color: #4a5568 !important;">Our hybrid scoring algorithm combines keyword matching with semantic similarity for the most accurate ATS predictions.</p>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-success text-xl mt-1"></i>
+                        <span>Keyword matching with 40% weight</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-success text-xl mt-1"></i>
+                        <span>Semantic similarity using sentence transformers</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-success text-xl mt-1"></i>
+                        <span>Structure and formatting analysis</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="card bg-base-100 shadow-2xl">
+                <div class="card-body">
+                    <div class="stat-figure text-primary"><i class="fas fa-chart-line text-6xl"></i></div>
+                    <div class="stat-value text-6xl text-center gradient-text">92/100</div>
+                    <div class="stat-desc text-center text-xl mt-4">Average score improvement</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Feature 2 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="order-2 lg:order-1 card bg-base-100 shadow-2xl">
+                <div class="card-body">
+                    <h3 class="text-2xl font-bold mb-4">Before AI</h3>
+                    <p class="text-gray-400">• Worked on projects<br>• Handled customer service<br>• Managed team tasks</p>
+                    <div class="divider"></div>
+                    <h3 class="text-2xl font-bold mb-4 text-success">After AI</h3>
+                    <p>• Developed 3 full-stack applications serving 10K+ users<br>• Improved customer satisfaction by 35% through process optimization<br>• Led cross-functional team of 8 engineers in agile environment</p>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2">
+                <div class="badge badge-secondary badge-lg mb-4">Bullet Points</div>
+                <h2 class="text-4xl font-bold mb-6">AI-Powered Improvements</h2>
+                <p class="text-xl text-gray-400 mb-6">Transform generic statements into impact-driven achievements with quantifiable metrics and action verbs.</p>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Try It Now</a>
+            </div>
+        </div>
+        
+        <!-- Feature 3 -->
+        <div class="text-center">
+            <h2 class="text-4xl font-bold mb-12"><span class="gradient-text">And Much More...</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card bg-base-100 shadow-xl card-hover">
+                    <div class="card-body text-center">
+                        <i class="fas fa-magic text-5xl text-primary mb-4"></i>
+                        <h3 class="card-title justify-center">Resume Tailoring</h3>
+                        <p>Automatically customize for each job</p>
+                    </div>
+                </div>
+                <div class="card bg-base-100 shadow-xl card-hover">
+                    <div class="card-body text-center">
+                        <i class="fas fa-envelope text-5xl text-secondary mb-4"></i>
+                        <h3 class="card-title justify-center">Cover Letters</h3>
+                        <p>AI-generated personalized letters</p>
+                    </div>
+                </div>
+                <div class="card bg-base-100 shadow-xl card-hover">
+                    <div class="card-body text-center">
+                        <i class="fas fa-graduation-cap text-5xl text-accent mb-4"></i>
+                        <h3 class="card-title justify-center">Skill Gaps</h3>
+                        <p>Learning recommendations</p>
+                    </div>
+                </div>
+                <div class="card bg-base-100 shadow-xl card-hover">
+                    <div class="card-body text-center">
+                        <i class="fas fa-compass text-5xl text-warning mb-4"></i>
+                        <h3 class="card-title justify-center">Career Paths</h3>
+                        <p>AI-suggested roles & progression</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

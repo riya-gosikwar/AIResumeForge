@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Pricing - AIResumeForge{% endblock %}
+{% block content %}
+<div class="container mx-auto px-4 py-20">
+    <h1 class="text-5xl font-bold text-center mb-12"><span class="gradient-text">Choose Your Plan</span></h1>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+                <h2 class="card-title text-3xl">Free</h2>
+                <p class="text-4xl font-bold my-4">$0<span class="text-sm">/month</span></p>
+                <ul class="space-y-2 mb-6">
+                    <li><i class="fas fa-check text-success mr-2"></i>3 Resume uploads</li>
+                    <li><i class="fas fa-check text-success mr-2"></i>Basic ATS scoring</li>
+                    <li><i class="fas fa-check text-success mr-2"></i>1 Cover letter/month</li>
+                </ul>
+                <button class="btn btn-outline">Current Plan</button>
+            </div>
+        </div>
+        <div class="card bg-primary text-primary-content shadow-2xl scale-105">
+            <div class="card-body">
+                <div class="badge badge-secondary">POPULAR</div>
+                <h2 class="card-title text-3xl">Pro</h2>
+                <p class="text-4xl font-bold my-4">$19<span class="text-sm">/month</span></p>
+                <ul class="space-y-2 mb-6">
+                    <li><i class="fas fa-check mr-2"></i>Unlimited resumes</li>
+                    <li><i class="fas fa-check mr-2"></i>Advanced AI features</li>
+                    <li><i class="fas fa-check mr-2"></i>Unlimited cover letters</li>
+                    <li><i class="fas fa-check mr-2"></i>Priority support</li>
+                </ul>
+                <button class="btn btn-secondary">Upgrade Now</button>
+            </div>
+        </div>
+        <div class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+                <h2 class="card-title text-3xl">Enterprise</h2>
+                <p class="text-4xl font-bold my-4">Custom</p>
+                <ul class="space-y-2 mb-6">
+                    <li><i class="fas fa-check text-success mr-2"></i>Team accounts</li>
+                    <li><i class="fas fa-check text-success mr-2"></i>API access</li>
+                    <li><i class="fas fa-check text-success mr-2"></i>Custom integrations</li>
+                    <li><i class="fas fa-check text-success mr-2"></i>Dedicated support</li>
+                </ul>
+                <button class="btn btn-outline">Contact Sales</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

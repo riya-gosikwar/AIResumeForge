@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+
+{% block title %}Resume Versions - AIResumeForge{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-12 animate-fadeIn">
+        <div class="inline-block mb-6">
+            <div class="bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 p-8 rounded-full shadow-2xl neon-glow animate-pulse-glow">
+                <i class="fas fa-layer-group text-7xl text-white"></i>
+            </div>
+        </div>
+        <h1 class="text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-red-400">5 JD-Tailored Versions</span>
+        </h1>
+        <p class="text-2xl font-medium text-gray-300 mb-8">Choose the perfect resume for your target role</p>
+        <div class="inline-flex items-center gap-6 glass-card px-10 py-6 rounded-full">
+            <div class="flex items-center gap-3">
+                <span class="text-lg font-semibold text-gray-400">Original Score:</span>
+                <span class="text-4xl font-bold text-red-400">{{ original_score }}%</span>
+            </div>
+            <i class="fas fa-arrow-right text-3xl text-purple-400"></i>
+            <div class="flex items-center gap-3">
+                <span class="text-lg font-semibold text-gray-400">Target Score:</span>
+                <span class="text-4xl font-bold text-emerald-400">85-90%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Description Reference -->
+    <div class="glass-card p-8 mb-12 fade-in-delay-1">
+        <h2 class="text-3xl font-bold mb-4 flex items-center text-white">
+            <i class="fas fa-briefcase mr-3 text-purple-400 text-4xl"></i>
+            Target Job
+        </h2>
+        <div class="bg-white/5 border border-purple-500/30 rounded-2xl p-6">
+            <h3 class="text-2xl font-bold text-white mb-3">{{ analysis.job_title }}</h3>
+            {% if analysis.company_name %}
+            <p class="text-gray-300 font-medium mb-4 flex items-center gap-2">
+                <i class="fas fa-building text-purple-400"></i>{{ analysis.company_name }}
+            </p>
+            {% endif %}
+            <div class="collapse collapse-arrow bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all">
+                <input type="checkbox" /> 
+                <div class="collapse-title font-medium text-purple-400">
+                    <i class="fas fa-file-alt mr-2"></i>View Job Description
+                </div>
+                <div class="collapse-content"> 
+                    <p class="text-sm text-gray-300 whitespace-pre-wrap leading-relaxed">{{ analysis.job_description[:500] }}{% if analysis.job_description|length > 500 %}...{% endif %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Version Cards Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        {% for version in versions %}
+        {% set color_data = {
+            'blue': {'from': 'from-blue-600', 'to': 'to-indigo-600', 'hover_from': 'hover:from-blue-500', 'hover_to': 'hover:to-indigo-500', 'icon': 'text-blue-400', 'badge': 'bg-blue-500/20 text-blue-300 border-blue-500/30'},
+            'yellow': {'from': 'from-amber-600', 'to': 'to-orange-600', 'hover_from': 'hover:from-amber-500', 'hover_to': 'hover:to-orange-500', 'icon': 'text-amber-400', 'badge': 'bg-amber-500/20 text-amber-300 border-amber-500/30'},
+            'purple': {'from': 'from-purple-600', 'to': 'to-pink-600', 'hover_from': 'hover:from-purple-500', 'hover_to': 'hover:to-pink-500', 'icon': 'text-purple-400', 'badge': 'bg-purple-500/20 text-purple-300 border-purple-500/30'},
+            'green': {'from': 'from-emerald-600', 'to': 'to-teal-600', 'hover_from': 'hover:from-emerald-500', 'hover_to': 'hover:to-teal-500', 'icon': 'text-emerald-400', 'badge': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'},
+            'indigo': {'from': 'from-indigo-600', 'to': 'to-violet-600', 'hover_from': 'hover:from-indigo-500', 'hover_to': 'hover:to-violet-500', 'icon': 'text-indigo-400', 'badge': 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30'}
+        } %}
+        {% set colors = color_data[version.color] %}
+        <div class="glass-card rounded-3xl overflow-hidden fade-in-delay-{{ loop.index + 1 }}">
+            <!-- Header with Gradient -->
+            <div class="bg-gradient-to-r {{ colors.from }} {{ colors.to }} p-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-white/20 backdrop-blur-sm p-4 rounded-full shadow-lg">
+                            <i class="fas fa-{{ version.icon }} text-4xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-white">Version {{ version.version_number }}</h3>
+                            <p class="text-white/90 font-medium text-lg">{{ version.strategy_name }}</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-full px-5 py-3 shadow-lg">
+                        <span class="text-3xl font-bold text-white">{{ version.estimated_score }}%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6">
+                <p class="mb-6 text-lg text-gray-300 leading-relaxed">{{ version.description }}</p>
+
+                <!-- Key Improvements -->
+                <div class="mb-6">
+                    <h4 class="font-bold mb-4 flex items-center text-white text-lg">
+                        <i class="fas fa-check-circle mr-2 text-emerald-400 text-xl"></i>
+                        Key Improvements
+                    </h4>
+                    <div class="space-y-3">
+                        {% for improvement in version.improvements[:3] %}
+                        <div class="flex items-start gap-3 text-sm bg-white/5 p-3 rounded-lg hover:bg-white/10 transition-all">
+                            <i class="fas fa-angle-right {{ colors.icon }} text-xl mt-0.5"></i>
+                            <span class="text-gray-300">{{ improvement }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Preview -->
+                <div class="mb-6">
+                    <h4 class="font-bold mb-4 flex items-center text-white text-lg">
+                        <i class="fas fa-eye mr-2 text-purple-400 text-xl"></i>
+                        Preview
+                    </h4>
+                    <div class="bg-black/30 border border-white/10 rounded-xl p-4 max-h-48 overflow-y-auto">
+                        <pre class="text-xs whitespace-pre-wrap font-mono text-gray-300 leading-relaxed">{{ version.resume_text[:300] }}...</pre>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex gap-3">
+                    <button onclick="viewFullVersion({{ version.version_number }})" 
+                            class="btn flex-1 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl transition-all duration-300">
+                        <i class="fas fa-expand-alt mr-2"></i>
+                        View Full
+                    </button>
+                    <a href="{{ url_for('analyze.download_resume_version', analysis_id=analysis.id, version_number=version.version_number) }}" 
+                       class="btn flex-1 bg-gradient-to-r {{ colors.from }} {{ colors.to }} {{ colors.hover_from }} {{ colors.hover_to }} text-white border-none rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300">
+                        <i class="fas fa-download mr-2"></i>
+                        Download PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="glass-card p-8 mb-12">
+        <h2 class="text-4xl font-bold mb-8 flex items-center">
+            <i class="fas fa-balance-scale mr-4 text-purple-400 text-5xl"></i>
+            <span class="text-gradient-hero">Quick Comparison</span>
+        </h2>
+        <div class="overflow-x-auto">
+            <table class="table w-full">
+                <thead>
+                    <tr class="bg-gradient-to-r from-purple-500/20 to-pink-500/20 border-b border-white/10">
+                        <th class="text-lg text-white">Version</th>
+                        <th class="text-lg text-white">Strategy</th>
+                        <th class="text-lg text-white">Best For</th>
+                        <th class="text-lg text-white">Score</th>
+                        <th class="text-lg text-white">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for version in versions %}
+                    {% set color_data = {
+                        'blue': {'icon': 'text-blue-400', 'badge': 'bg-blue-500/20 text-blue-300 border border-blue-500/30'},
+                        'yellow': {'icon': 'text-amber-400', 'badge': 'bg-amber-500/20 text-amber-300 border border-amber-500/30'},
+                        'purple': {'icon': 'text-purple-400', 'badge': 'bg-purple-500/20 text-purple-300 border border-purple-500/30'},
+                        'green': {'icon': 'text-emerald-400', 'badge': 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'},
+                        'indigo': {'icon': 'text-indigo-400', 'badge': 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'}
+                    } %}
+                    {% set colors = color_data[version.color] %}
+                    <tr class="hover:bg-white/5 border-b border-white/5 transition-all">
+                        <td class="font-bold {{ colors.icon }}">
+                            <i class="fas fa-{{ version.icon }} mr-2"></i>
+                            Version {{ version.version_number }}
+                        </td>
+                        <td class="font-medium text-white">{{ version.strategy_name }}</td>
+                        <td class="text-sm text-gray-300">
+                            {% if version.strategy_name == 'Technical Focus' %}
+                                Engineering, Development, IT roles
+                            {% elif version.strategy_name == 'Achievement Focus' %}
+                                Sales, Marketing, Management roles
+                            {% elif version.strategy_name == 'Leadership Focus' %}
+                                Senior, Manager, Director roles
+                            {% elif version.strategy_name == 'Keyword Optimized' %}
+                                Strict ATS systems, large companies
+                            {% else %}
+                                Any professional role
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge badge-lg {{ colors.badge }} font-bold">
+                                {{ version.estimated_score }}%
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('analyze.download_resume_version', analysis_id=analysis.id, version_number=version.version_number) }}" 
+                               class="btn btn-sm {{ colors.badge }} border-none transition-transform">
+                                <i class="fas fa-download"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tips Section -->
+    <div class="glass-card p-8 mb-12">
+        <h3 class="text-3xl font-bold mb-6 flex items-center">
+            <i class="fas fa-lightbulb mr-3 text-yellow-400 text-4xl"></i>
+            <span class="text-gradient-hero">Pro Tips</span>
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white/5 border border-blue-500/30 rounded-xl p-6 hover:bg-white/10 transition-all">
+                <div class="flex items-start gap-4">
+                    <div class="p-3 bg-blue-500/20 rounded-full">
+                        <i class="fas fa-file-pdf text-blue-400 text-2xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-lg mb-2">PDF Format</h4>
+                        <p class="text-gray-300 text-sm">All versions are ATS-friendly PDF format for maximum compatibility.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white/5 border border-purple-500/30 rounded-xl p-6 hover:bg-white/10 transition-all">
+                <div class="flex items-start gap-4">
+                    <div class="p-3 bg-purple-500/20 rounded-full">
+                        <i class="fas fa-robot text-purple-400 text-2xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-lg mb-2">AI-Powered</h4>
+                        <p class="text-gray-300 text-sm">Each version is strategically tailored to match job requirements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="text-center">
+        <a href="{{ url_for('analyze.view_results', analysis_id=analysis.id) }}" 
+           class="btn btn-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-purple-500/50 transition-all duration-300 border-none">
+            <i class="fas fa-arrow-left mr-2"></i>
+            Back to Analysis Results
+        </a>
+    </div>
+</div>
+
+<!-- Full Version Modal -->
+<dialog id="versionModal" class="modal">
+    <div class="modal-box max-w-4xl glass-card border border-white/10">
+        <h3 class="font-bold text-3xl text-gradient-hero mb-4">Full Resume Version</h3>
+        <div id="modalContent" class="bg-black/30 border border-white/10 rounded-xl p-6 max-h-96 overflow-y-auto">
+            <pre class="text-sm whitespace-pre-wrap font-mono text-gray-300"></pre>
+        </div>
+        <div class="modal-action">
+            <form method="dialog">
+                <button class="btn bg-white/10 hover:bg-white/20 text-white border border-white/20">Close</button>
+            </form>
+        </div>
+    </div>
+</dialog>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const versions = {{ versions|tojson }};
+    
+    function viewFullVersion(versionNumber) {
+        const version = versions.find(v => v.version_number === versionNumber);
+        if (version) {
+            const modalContent = document.querySelector('#modalContent pre');
+            modalContent.textContent = version.resume_text;
+            document.getElementById('versionModal').showModal();
+        }
+    }
+</script>
+{% endblock %}

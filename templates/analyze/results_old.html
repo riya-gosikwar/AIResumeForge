@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+
+{% block title %}Analysis Results - AIResumeForge{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="mb-8">
+        <a href="{{ url_for('dashboard.index') }}" class="btn btn-ghost btn-sm mb-4">
+            <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+        </a>
+        <h1 class="text-4xl font-bold mb-2">
+            <span class="gradient-text">Analysis Results</span>
+        </h1>
+        <p class="text-gray-400">{{ analysis.job_title }} {% if analysis.company_name %}at {{ analysis.company_name }}{% endif %}</p>
+    </div>
+    
+    <!-- ATS Score Card -->
+    <div class="card bg-gradient-to-r from-primary to-secondary text-primary-content shadow-2xl mb-8">
+        <div class="card-body">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="text-center md:text-left">
+                    <h2 class="text-6xl font-extrabold mb-2">{{ analysis.ats_score|int }}/100</h2>
+                    <p class="text-2xl opacity-90">ATS Score</p>
+                    <div class="mt-4">
+                        {% if analysis.ats_score >= 75 %}
+                            <div class="badge badge-success badge-lg">Excellent Match</div>
+                        {% elif analysis.ats_score >= 50 %}
+                            <div class="badge badge-warning badge-lg">Good Match</div>
+                        {% else %}
+                            <div class="badge badge-error badge-lg">Needs Improvement</div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="flex-1 max-w-md">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Score Breakdown -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="stats shadow">
+            <div class="stat">
+                <div class="stat-title">Keyword Match</div>
+                <div class="stat-value text-primary">{{ analysis.keyword_score|int }}%</div>
+                <div class="stat-desc">{{ chart_data.keyword_stats.matched }}/{{ chart_data.keyword_stats.matched + chart_data.keyword_stats.missing }} keywords</div>
+            </div>
+        </div>
+        
+        <div class="stats shadow">
+            <div class="stat">
+                <div class="stat-title">Semantic Match</div>
+                <div class="stat-value text-secondary">{{ analysis.semantic_score|int }}%</div>
+                <div class="stat-desc">Content relevance</div>
+            </div>
+        </div>
+        
+        <div class="stats shadow">
+            <div class="stat">
+                <div class="stat-title">Structure Score</div>
+                <div class="stat-value text-accent">{{ analysis.structure_score|int }}%</div>
+                <div class="stat-desc">Resume formatting</div>
+            </div>
+        </div>
+        
+        <div class="stats shadow">
+            <div class="stat">
+                <div class="stat-title">Skills Match</div>
+                <div class="stat-value text-success">{{ analysis.skills_score|int if analysis.skills_score else 'N/A' }}%</div>
+                <div class="stat-desc">Skill relevance</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Matched Keywords -->
+        <div class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+                <h2 class="card-title text-success"><i class="fas fa-check-circle mr-2"></i>Matched Keywords ({{ chart_data.keyword_stats.matched }})</h2>
+                <div class="flex flex-wrap gap-2 mt-4">
+                    {% for keyword in analysis.matched_keywords[:20] %}
+                        <div class="badge badge-success badge-lg">{{ keyword }}</div>
+                    {% endfor %}
+                    {% if analysis.matched_keywords|length > 20 %}
+                        <div class="badge badge-outline">+{{ analysis.matched_keywords|length - 20 }} more</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Missing Keywords -->
+        <div class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+                <h2 class="card-title text-error"><i class="fas fa-times-circle mr-2"></i>Missing Keywords ({{ chart_data.keyword_stats.missing }})</h2>
+                <div class="flex flex-wrap gap-2 mt-4">
+                    {% for keyword in analysis.missing_keywords[:20] %}
+                        <div class="badge badge-error badge-lg">{{ keyword }}</div>
+                    {% endfor %}
+                    {% if analysis.missing_keywords|length > 20 %}
+                        <div class="badge badge-outline">+{{ analysis.missing_keywords|length - 20 }} more</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recommendations -->
+    <div class="card bg-base-100 shadow-xl mt-8">
+        <div class="card-body">
+            <h2 class="card-title text-2xl"><i class="fas fa-lightbulb text-warning mr-2"></i>AI Recommendations</h2>
+            <ul class="space-y-3 mt-4">
+                {% for rec in analysis.recommendations %}
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-chevron-right text-primary mt-1"></i>
+                        <span>{{ rec }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Actions -->
+    <div class="card bg-base-100 shadow-xl mt-8">
+        <div class="card-body">
+            <h2 class="card-title"><i class="fas fa-magic mr-2"></i>AI-Powered Improvements</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                <a href="{{ url_for('analyze.improve_resume', resume_id=analysis.resume_id) }}" class="btn btn-primary">
+                    <i class="fas fa-edit mr-2"></i>Improve Bullets
+                </a>
+                <a href="{{ url_for('analyze.tailor_resume', resume_id=analysis.resume_id) }}" class="btn btn-secondary">
+                    <i class="fas fa-magic mr-2"></i>Tailor Resume
+                </a>
+                <a href="{{ url_for('analyze.generate_cover_letter', resume_id=analysis.resume_id) }}" class="btn btn-accent">
+                    <i class="fas fa-envelope mr-2"></i>Generate Cover Letter
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ATS Score Doughnut Chart
+    const ctx = document.getElementById('scoreChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: {{ chart_data.ats_breakdown.labels|tojson }},
+            datasets: [{
+                data: {{ chart_data.ats_breakdown.scores|tojson }},
+                backgroundColor: [
+                    'rgba(99, 102, 241, 0.8)',
+                    'rgba(139, 92, 246, 0.8)',
+                    'rgba(236, 72, 153, 0.8)',
+                    'rgba(34, 197, 94, 0.8)'
+                ],
+                borderColor: [
+                    'rgb(99, 102, 241)',
+                    'rgb(139, 92, 246)',
+                    'rgb(236, 72, 153)',
+                    'rgb(34, 197, 94)'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: '#fff',
+                        padding: 15
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

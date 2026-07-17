@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+
+{% block title %}Generate Cover Letter - AIResumeForge{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-12">
+    <!-- Back Button -->
+    <div class="mb-8" data-animation="fade-in" data-delay="0">
+        <a href="{{ url_for('dashboard.resumes') }}" class="btn bg-white/5 border-2 border-white/20 hover:bg-white/10 hover:border-white/40 text-white backdrop-blur-sm">
+            <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Header Section with unique gradient -->
+    <div class="text-center mb-12" data-animation="fade-in" data-delay="100">
+        <div class="relative inline-block mb-8">
+            <div class="absolute -inset-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-full blur-3xl opacity-60 animate-pulse-glow"></div>
+            <div class="relative bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-8 rounded-full shadow-2xl neon-glow">
+                <i class="fas fa-envelope-open-text text-7xl text-white"></i>
+            </div>
+        </div>
+        <h1 class="text-7xl font-extrabold mb-4 text-gradient-hero">
+            Generate Cover Letter
+        </h1>
+        <p class="text-2xl text-gray-300 font-medium">AI-powered personalized cover letter for <span class="text-purple-400 font-bold">{{ resume.title or resume.original_filename }}</span></p>
+    </div>
+
+    <!-- Main Form Card with unique dark design -->
+    <div class="glass-card border border-indigo-500/40 rounded-3xl overflow-hidden neon-glow mb-12" data-animation="fade-in" data-delay="200">
+        <div class="bg-gradient-to-br from-slate-950/95 via-indigo-950/95 to-purple-950/95 backdrop-blur-xl p-10">
+            <form method="POST" action="{{ url_for('analyze.generate_cover_letter', resume_id=resume.id) }}">
+                {{ form.hidden_tag() }}
+                
+                <!-- Job Details Section -->
+                <div class="mb-10">
+                    <div class="flex items-center gap-4 mb-8 pb-4 border-b border-white/10">
+                        <div class="bg-gradient-to-br from-indigo-600 to-purple-600 p-4 rounded-xl shadow-lg neon-glow">
+                            <i class="fas fa-briefcase text-white text-3xl"></i>
+                        </div>
+                        <h2 class="text-4xl font-bold text-white">Job Details</h2>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <!-- Job Title -->
+                        <div class="form-control">
+                            <label class="label">
+                                <span class="label-text text-xl font-semibold text-gray-300 flex items-center gap-2">
+                                    <i class="fas fa-user-tie text-indigo-400"></i>Job Title *
+                                </span>
+                            </label>
+                            {{ form.job_title(class="input input-lg bg-black/40 border-2 border-white/10 focus:border-indigo-500 text-white placeholder-gray-500 backdrop-blur-sm text-lg", placeholder="e.g., Senior Software Engineer") }}
+                            {% if form.job_title.errors %}
+                                <label class="label"><span class="label-text-alt text-red-400 flex items-center gap-1 mt-2"><i class="fas fa-exclamation-circle"></i>{{ form.job_title.errors[0] }}</span></label>
+                            {% endif %}
+                        </div>
+
+                        <!-- Company Name -->
+                        <div class="form-control">
+                            <label class="label">
+                                <span class="label-text text-xl font-semibold text-gray-300 flex items-center gap-2">
+                                    <i class="fas fa-building text-purple-400"></i>Company Name
+                                </span>
+                            </label>
+                            {{ form.company_name(class="input input-lg bg-black/40 border-2 border-white/10 focus:border-purple-500 text-white placeholder-gray-500 backdrop-blur-sm text-lg", placeholder="e.g., Google Inc.") }}
+                            {% if form.company_name.errors %}
+                                <label class="label"><span class="label-text-alt text-red-400 flex items-center gap-1 mt-2"><i class="fas fa-exclamation-circle"></i>{{ form.company_name.errors[0] }}</span></label>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Job Description -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text text-xl font-semibold text-gray-300 flex items-center gap-2">
+                                <i class="fas fa-file-alt text-pink-400"></i>Job Description *
+                            </span>
+                        </label>
+                        {{ form.job_description(class="textarea textarea-lg bg-black/40 border-2 border-white/10 focus:border-pink-500 text-white placeholder-gray-500 backdrop-blur-sm h-40 text-lg", placeholder="Paste the complete job description here...") }}
+                        {% if form.job_description.errors %}
+                            <label class="label"><span class="label-text-alt text-red-400 flex items-center gap-1 mt-2"><i class="fas fa-exclamation-circle"></i>{{ form.job_description.errors[0] }}</span></label>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Style & Customization Section -->
+                <div class="mb-10">
+                    <div class="flex items-center gap-4 mb-8 pb-4 border-b border-white/10">
+                        <div class="bg-gradient-to-br from-purple-600 to-pink-600 p-4 rounded-xl shadow-lg neon-glow">
+                            <i class="fas fa-palette text-white text-3xl"></i>
+                        </div>
+                        <h2 class="text-4xl font-bold text-white">Customize Your Letter</h2>
+                    </div>
+                    
+                    <!-- Tone Selection with cards -->
+                    <div class="form-control mb-6">
+                        <label class="label">
+                            <span class="label-text text-xl font-semibold text-gray-300 flex items-center gap-2">
+                                <i class="fas fa-comment-dots text-blue-400"></i>Writing Tone
+                            </span>
+                        </label>
+                        {{ form.tone(class="select select-lg bg-black/40 border-2 border-white/10 focus:border-blue-500 text-white backdrop-blur-sm text-lg") }}
+                    </div>
+
+                    <!-- Additional Information -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text text-xl font-semibold text-gray-300 flex items-center gap-2">
+                                <i class="fas fa-star text-amber-400"></i>Additional Highlights (Optional)
+                            </span>
+                        </label>
+                        {{ form.additional_info(class="textarea textarea-lg bg-black/40 border-2 border-white/10 focus:border-amber-500 text-white placeholder-gray-500 backdrop-blur-sm h-32 text-lg", placeholder="Any specific points you want to highlight? Skills, achievements, or experiences that make you stand out...") }}
+                        <label class="label">
+                            <span class="label-text-alt text-gray-400 flex items-center gap-2">
+                                <i class="fas fa-lightbulb"></i>
+                                Tip: Mention specific achievements or skills relevant to this role
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-5">
+                    <a href="{{ url_for('dashboard.index') }}" class="btn btn-lg bg-white/5 border-2 border-white/20 hover:bg-white/10 hover:border-white/40 text-white flex-1 text-lg backdrop-blur-sm">
+                        <i class="fas fa-times mr-2"></i>Cancel
+                    </a>
+                    {{ form.submit(class="btn btn-lg bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:brightness-125 border-none text-white flex-1 text-lg shadow-lg hover:shadow-purple-500/50 transition-all duration-300") }}
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Feature Cards - Unique Design -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12" data-animation="fade-in" data-delay="300">
+        <!-- AI Powered -->
+        <div class="glass-card border border-cyan-500/30 rounded-2xl p-8 hover:border-cyan-500/60 transition-all duration-300">
+            <div class="relative inline-block mb-6">
+                <div class="absolute -inset-2 bg-cyan-500 rounded-full blur-lg opacity-40 animate-pulse"></div>
+                <div class="relative bg-gradient-to-br from-cyan-600 to-blue-700 p-5 rounded-full shadow-lg">
+                    <i class="fas fa-brain text-5xl text-white"></i>
+                </div>
+            </div>
+            <h3 class="font-bold text-2xl mb-3 text-white">AI-Powered</h3>
+            <p class="text-gray-300 text-lg">Advanced language models craft compelling, personalized letters</p>
+        </div>
+
+        <!-- Customizable -->
+        <div class="glass-card border border-emerald-500/30 rounded-2xl p-8 hover:border-emerald-500/60 transition-all duration-300">
+            <div class="relative inline-block mb-6">
+                <div class="absolute -inset-2 bg-emerald-500 rounded-full blur-lg opacity-40 animate-pulse"></div>
+                <div class="relative bg-gradient-to-br from-emerald-600 to-green-700 p-5 rounded-full shadow-lg">
+                    <i class="fas fa-sliders-h text-5xl text-white"></i>
+                </div>
+            </div>
+            <h3 class="font-bold text-2xl mb-3 text-white">Fully Customizable</h3>
+            <p class="text-gray-300 text-lg">Choose tone, highlight skills, and add personal touches easily</p>
+        </div>
+
+        <!-- Instant Results -->
+        <div class="glass-card border border-orange-500/30 rounded-2xl p-8 hover:border-orange-500/60 transition-all duration-300">
+            <div class="relative inline-block mb-6">
+                <div class="absolute -inset-2 bg-orange-500 rounded-full blur-lg opacity-40 animate-pulse"></div>
+                <div class="relative bg-gradient-to-br from-orange-600 to-red-700 p-5 rounded-full shadow-lg">
+                    <i class="fas fa-bolt text-5xl text-white"></i>
+                </div>
+            </div>
+            <h3 class="font-bold text-2xl mb-3 text-white">Instant Results</h3>
+            <p class="text-gray-300 text-lg">Get your professional cover letter in seconds, not hours</p>
+        </div>
+    </div>
+
+    <!-- Pro Tips Section -->
+    <div class="glass-card border border-amber-500/30 rounded-2xl p-8 bg-gradient-to-br from-amber-950/30 to-orange-950/30" data-animation="fade-in" data-delay="400">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="bg-gradient-to-br from-amber-500 to-orange-600 p-4 rounded-xl shadow-lg">
+                <i class="fas fa-lightbulb text-white text-3xl"></i>
+            </div>
+            <h3 class="text-3xl font-bold text-white">Pro Tips for Best Results</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex items-start gap-4">
+                <div class="bg-emerald-500/20 p-3 rounded-lg border border-emerald-500/30">
+                    <i class="fas fa-check text-emerald-400 text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-2">Include Complete Job Description</h4>
+                    <p class="text-gray-400">Paste the full job posting for accurate keyword matching</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="bg-blue-500/20 p-3 rounded-lg border border-blue-500/30">
+                    <i class="fas fa-check text-blue-400 text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-2">Mention Specific Achievements</h4>
+                    <p class="text-gray-400">Highlight quantifiable results and unique accomplishments</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="bg-purple-500/20 p-3 rounded-lg border border-purple-500/30">
+                    <i class="fas fa-check text-purple-400 text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-2">Choose Appropriate Tone</h4>
+                    <p class="text-gray-400">Match your writing style to the company culture</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="bg-pink-500/20 p-3 rounded-lg border border-pink-500/30">
+                    <i class="fas fa-check text-pink-400 text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-2">Review and Personalize</h4>
+                    <p class="text-gray-400">Always review the generated letter and add personal touches</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

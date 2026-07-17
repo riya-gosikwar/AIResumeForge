@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - AIResumeForge{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4">
+    <div class="w-full max-w-md" data-animation="fade-in" data-delay="0">
+        <!-- Logo/Icon -->
+        <div class="text-center mb-8">
+            <div class="relative inline-block mb-6">
+                <div class="absolute -inset-3 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 rounded-full blur-2xl opacity-60 animate-pulse-glow"></div>
+                <div class="relative bg-gradient-to-br from-purple-500 via-pink-500 to-blue-500 p-6 rounded-full shadow-2xl neon-glow">
+                    <i class="fas fa-sign-in-alt text-6xl text-white"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card border border-purple-500/40 rounded-3xl overflow-hidden neon-glow">
+            <div class="bg-gradient-to-br from-indigo-950/90 via-purple-950/90 to-slate-950/90 backdrop-blur-xl p-10">
+                <h2 class="text-5xl font-extrabold text-center mb-3 text-gradient-hero">
+                    Welcome Back
+                </h2>
+                <p class="text-center text-gray-400 text-lg mb-8">Sign in to continue your journey</p>
+                
+                <form method="POST" action="{{ url_for('auth.login') }}">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="form-control mb-6">
+                        <label class="label">
+                            <span class="label-text text-lg font-semibold text-gray-300 flex items-center gap-2">
+                                <i class="fas fa-user text-purple-400"></i>Username or Email
+                            </span>
+                        </label>
+                        {{ form.username(class="input input-lg bg-black/40 border-2 border-white/10 focus:border-purple-500 text-white placeholder-gray-500 backdrop-blur-sm") }}
+                        {% if form.username.errors %}
+                            <label class="label"><span class="label-text-alt text-red-400 flex items-center gap-1 mt-2"><i class="fas fa-exclamation-circle"></i>{{ form.username.errors[0] }}</span></label>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-control mb-6">
+                        <label class="label">
+                            <span class="label-text text-lg font-semibold text-gray-300 flex items-center gap-2">
+                                <i class="fas fa-lock text-pink-400"></i>Password
+                            </span>
+                        </label>
+                        {{ form.password(class="input input-lg bg-black/40 border-2 border-white/10 focus:border-pink-500 text-white placeholder-gray-500 backdrop-blur-sm", type="password") }}
+                        {% if form.password.errors %}
+                            <label class="label"><span class="label-text-alt text-red-400 flex items-center gap-1 mt-2"><i class="fas fa-exclamation-circle"></i>{{ form.password.errors[0] }}</span></label>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="flex items-center justify-between mb-8">
+                        <label class="cursor-pointer flex items-center gap-2">
+                            {{ form.remember_me(class="checkbox checkbox-primary") }}
+                            <span class="label-text text-gray-300">Remember me</span> 
+                        </label>
+                        <a href="#" class="text-purple-400 hover:text-purple-300 text-sm">Forgot password?</a>
+                    </div>
+                    
+                    <div class="form-control mb-6">
+                        <button type="submit" class="btn btn-lg bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 hover:brightness-125 border-none text-white w-full shadow-lg hover:shadow-purple-500/50 transition-all duration-300">
+                            <i class="fas fa-sign-in-alt mr-2 text-xl"></i>Login
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="divider text-gray-500">OR</div>
+                
+                <div class="text-center">
+                    <p class="text-gray-400 mb-2">Don't have an account?</p>
+                    <a href="{{ url_for('auth.register') }}" class="text-purple-400 hover:text-purple-300 font-semibold text-lg">Sign up now →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

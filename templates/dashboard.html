@@ -1,0 +1,310 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Welcome Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-1">Welcome back, {{ current_user.get_full_name() }}!</h1>
+                    <p class="text-muted">Here's your resume analysis overview</p>
+                </div>
+                <a href="{{ url_for('index') }}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>New Analysis
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title mb-0">Total Analyses</h5>
+                            <h2 class="mb-0">{{ total_analyses }}</h2>
+                        </div>
+                        <div class="text-end">
+                            <i class="fas fa-chart-bar fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title mb-0">Avg Match Score</h5>
+                            <h2 class="mb-0">{{ avg_match_score }}%</h2>
+                        </div>
+                        <div class="text-end">
+                            <i class="fas fa-bullseye fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title mb-0">Member Since</h5>
+                            <h6 class="mb-0">{{ current_user.created_at.strftime('%B %Y') if current_user.created_at else 'N/A' }}</h6>
+                        </div>
+                        <div class="text-end">
+                            <i class="fas fa-calendar-alt fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analysis History -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-history me-2"></i>Recent Analyses
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if analyses.items %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Resume</th>
+                                        <th>Date</th>
+                                        <th>Match Score</th>
+                                        <th>Summary</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for analysis in analyses.items %}
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-file-pdf text-danger me-2"></i>
+                                                <span class="fw-medium">{{ analysis.filename }}</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <small class="text-muted">
+                                                {{ analysis.created_at.strftime('%b %d, %Y at %I:%M %p') }}
+                                            </small>
+                                        </td>
+                                        <td>
+                                            {% if analysis.match_score %}
+                                                <span class="badge bg-{{ 'success' if analysis.match_score >= 80 else ('warning' if analysis.match_score >= 60 else 'danger') }}">
+                                                    {{ analysis.match_score }}%
+                                                </span>
+                                            {% else %}
+                                                <span class="text-muted">N/A</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <span class="text-truncate d-inline-block" style="max-width: 300px;" title="{{ analysis.summary }}">
+                                                {{ analysis.summary[:100] + '...' if analysis.summary and analysis.summary|length > 100 else (analysis.summary or 'No summary') }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary" data-analysis-id="{{ analysis.id }}" onclick="viewAnalysis(this.dataset.analysisId)">
+                                                <i class="fas fa-eye me-1"></i>View
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        {% if analyses.pages > 1 %}
+                        <nav aria-label="Analysis pagination">
+                            <ul class="pagination pagination-sm justify-content-center mb-0">
+                                {% if analyses.has_prev %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="{{ url_for('dashboard', page=analyses.prev_num) }}">Previous</a>
+                                    </li>
+                                {% endif %}
+                                
+                                {% for page_num in analyses.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                                    {% if page_num %}
+                                        {% if page_num != analyses.page %}
+                                            <li class="page-item">
+                                                <a class="page-link" href="{{ url_for('dashboard', page=page_num) }}">{{ page_num }}</a>
+                                            </li>
+                                        {% else %}
+                                            <li class="page-item active">
+                                                <span class="page-link">{{ page_num }}</span>
+                                            </li>
+                                        {% endif %}
+                                    {% else %}
+                                        <li class="page-item disabled">
+                                            <span class="page-link">…</span>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+                                
+                                {% if analyses.has_next %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="{{ url_for('dashboard', page=analyses.next_num) }}">Next</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                        {% endif %}
+
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-chart-bar fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No analyses yet</h5>
+                            <p class="text-muted mb-3">Upload your first resume to get started</p>
+                            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                                <i class="fas fa-upload me-2"></i>Upload Resume
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Analysis Detail Modal -->
+<div class="modal fade" id="analysisModal" tabindex="-1" aria-labelledby="analysisModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="analysisModalLabel">Analysis Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="analysisModalBody">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function viewAnalysis(analysisId) {
+        const modal = new bootstrap.Modal(document.getElementById('analysisModal'));
+        const modalBody = document.getElementById('analysisModalBody');
+        
+        // Show loading spinner
+        modalBody.innerHTML = `
+            <div class="text-center py-4">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2 text-muted">Loading analysis details...</p>
+            </div>
+        `;
+        
+        modal.show();
+        
+        // Fetch analysis details
+        fetch('/api/analysis/' + analysisId)
+            .then(response => response.json())
+            .then(data => {
+                modalBody.innerHTML = 
+                    '<div class="row">' +
+                        '<div class="col-12 mb-3">' +
+                            '<h6><i class="fas fa-file-pdf text-danger me-2"></i>Resume: ' + data.filename + '</h6>' +
+                            '<small class="text-muted">Analyzed on ' + new Date(data.created_at).toLocaleDateString() + '</small>' +
+                        '</div>' +
+                    '</div>' +
+                    
+                    (data.match_score ? 
+                    '<div class="row mb-3">' +
+                        '<div class="col-12">' +
+                            '<div class="d-flex justify-content-between align-items-center mb-2">' +
+                                '<span>Match Score:</span>' +
+                                '<span class="badge bg-' + (data.match_score >= 80 ? 'success' : (data.match_score >= 60 ? 'warning' : 'danger')) + ' fs-6">' +
+                                    data.match_score + '%' +
+                                '</span>' +
+                            '</div>' +
+                            '<div class="progress" style="height: 10px;">' +
+                                '<div class="progress-bar bg-' + (data.match_score >= 80 ? 'success' : (data.match_score >= 60 ? 'warning' : 'danger')) + '" ' +
+                                     'style="width: ' + data.match_score + '%"></div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' 
+                    : '') +
+                    
+                    '<div class="row">' +
+                        '<div class="col-12 mb-3">' +
+                            '<h6><i class="fas fa-clipboard-list me-2"></i>Summary</h6>' +
+                            '<p class="text-muted">' + (data.summary || 'No summary available') + '</p>' +
+                        '</div>' +
+                    '</div>' +
+                    
+                    '<div class="row">' +
+                        '<div class="col-md-6 mb-3">' +
+                            '<h6><i class="fas fa-check-circle text-success me-2"></i>Strengths</h6>' +
+                            (data.strengths && data.strengths.length > 0 ? 
+                                '<ul class="list-unstyled">' + 
+                                data.strengths.map(function(strength) { return '<li class="mb-1"><i class="fas fa-plus text-success me-2"></i>' + strength + '</li>'; }).join('') + 
+                                '</ul>' 
+                                : '<p class="text-muted">No strengths identified</p>'
+                            ) +
+                        '</div>' +
+                        '<div class="col-md-6 mb-3">' +
+                            '<h6><i class="fas fa-exclamation-triangle text-warning me-2"></i>Areas for Improvement</h6>' +
+                            (data.improvements && data.improvements.length > 0 ? 
+                                '<ul class="list-unstyled">' + 
+                                data.improvements.map(function(improvement) { return '<li class="mb-1"><i class="fas fa-arrow-up text-warning me-2"></i>' + improvement + '</li>'; }).join('') + 
+                                '</ul>' 
+                                : '<p class="text-muted">No improvements suggested</p>'
+                            ) +
+                        '</div>' +
+                    '</div>' +
+                    
+                    (data.analysis_duration ? 
+                    '<div class="row">' +
+                        '<div class="col-12">' +
+                            '<small class="text-muted">' +
+                                '<i class="fas fa-clock me-1"></i>Analysis completed in ' + data.analysis_duration.toFixed(2) + ' seconds' +
+                            '</small>' +
+                        '</div>' +
+                    '</div>'
+                    : '');
+            })
+            .catch(error => {
+                modalBody.innerHTML = 
+                    '<div class="text-center py-4">' +
+                        '<i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>' +
+                        '<h5 class="text-danger">Error Loading Analysis</h5>' +
+                        '<p class="text-muted">Unable to load analysis details. Please try again.</p>' +
+                    '</div>';
+            });
+    }
+    
+    // Auto-refresh dashboard every 5 minutes
+    setInterval(() => {
+        window.location.reload();
+    }, 300000);
+</script>
+{% endblock %}
